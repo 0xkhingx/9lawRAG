@@ -39,7 +39,7 @@ Automated check already done: every paragraph of every chunk appears verbatim on
 
 ## Schedules and preamble (8 random, seed 13)
 
-Also check: the First Schedule table sums to 769 LGAs by comma count vs 768 in s3(6). Find the row with one too many.
+Resolved: the 769-vs-768 LGA gap is Yobe, which the PDF itself lists with 18 names ("Karasuwa, Karawa"). Parser is faithful; noted in data/SOURCES.md.
 
 | ✓ | id | piece | title | PDF pages |
 |---|---|---|---|---|
