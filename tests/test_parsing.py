@@ -1,0 +1,99 @@
+import re
+from functools import lru_cache
+
+import pytest
+
+from ninelawrag import parsing
+from ninelawrag.parsing import ROOT, _cross_refs, _join, _split
+
+PDF = ROOT / parsing.CONSTITUTION["source_file"]
+needs_pdf = pytest.mark.skipif(not PDF.exists(), reason="Constitution PDF not downloaded (see data/SOURCES.md)")
+
+
+@lru_cache
+def chunks():
+    return parsing.parse_constitution()
+
+
+def by_section(num):
+    return [c for c in chunks() if c["section"] == num]
+
+
+# --- pure helpers -------------------------------------------------------------
+
+def test_join_keeps_subsections_and_removes_soft_hyphen():
+    assert _join(["(1) A person shall", "not be estab­", "lished.", "(a) first"]) == \
+        "(1) A person shall not be established.\n(a) first"
+
+
+def test_join_keeps_real_hyphen():
+    assert _join(["promotion of inter-", "African solidarity"]) == "promotion of inter-African solidarity"
+
+
+def test_cross_refs_skip_other_acts():
+    text = "subject to sections 33 and 35 of this Constitution and section 4 of the Evidence Act"
+    assert _cross_refs(text, "45", None, "x") == ["33", "35"]
+
+
+def test_split_never_cuts_inside_subsection():
+    text = "\n".join(f"({i}) " + "word " * 100 for i in range(1, 6))
+    pieces = _split(text)
+    assert len(pieces) > 1
+    assert all(p.startswith("(") for p in pieces)
+
+
+# --- the real Constitution ------------------------------------------------------
+
+@needs_pdf
+def test_all_sections_present_once():
+    firsts = [c["section"] for c in chunks() if c["piece"] in (None,) or c["piece"].startswith("1/")]
+    assert len(firsts) == len(set(firsts))
+    assert {int(re.match(r"\d+", s).group()) for s in firsts} == set(range(1, 321))
+    assert {"16A", "225A", "254A", "254F"} <= set(firsts)  # inserted by alterations
+
+
+@needs_pdf
+def test_section_1():
+    (s1,) = by_section("1")
+    assert (s1["chapter"], s1["chapter_title"], s1["part"]) == ("I", "General Provisions", "I")
+    assert s1["section_title"] == "Supremacy of the Constitution"
+    assert s1["text"].startswith("(1) This Constitution is supreme")
+    assert s1["source_pages"] == [23, 24]
+
+
+@needs_pdf
+def test_inserted_section_16A_heavy_font():
+    (s,) = by_section("16A")
+    assert s["section_title"] == "Food security" and s["chapter"] == "II"
+
+
+@needs_pdf
+def test_wrapped_and_hyphenated_title():
+    assert by_section("285")[0]["section_title"].startswith(
+        "Time for determination of pre-election matters, establishment of Election Tribunals")
+
+
+@needs_pdf
+def test_title_on_separate_line():
+    assert by_section("316")[0]["section_title"] == "Existing offices, courts and authorities"
+
+
+@needs_pdf
+def test_editorial_notes_not_in_text():
+    for c in chunks():
+        assert "Alteration)" not in c["text"], c["id"]
+        assert not re.search(r"\[[^\]]*Schedule\]", c["text"]), c["id"]
+
+
+@needs_pdf
+def test_long_sections_split_with_heading():
+    pieces = by_section("35")
+    assert len(pieces) > 1 and pieces[0]["piece"] == f"1/{len(pieces)}"
+    assert all("Section 35: Right to personal liberty" in p["text"].split("\n")[0] for p in pieces)
+    assert max(len(c["text"].split()) for c in chunks()) <= parsing.MAX_WORDS + 40
+
+
+@needs_pdf
+def test_cross_refs():
+    assert {"constitution-1999:s33", "constitution-1999:s35", "constitution-1999:s305"} <= set(
+        by_section("45")[0]["cross_refs"])
