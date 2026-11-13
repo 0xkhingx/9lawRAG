@@ -122,3 +122,40 @@ def test_state_table_rows():
 def test_schedule_cross_refs():
     s4 = by_section("4")[0]["cross_refs"]
     assert "constitution-1999:sch2-p1" in s4 and "constitution-1999:sch2-p2" in s4
+
+
+# --- Nigeria Data Protection Act 2023 (gazette layout) ---------------------------
+
+NDPA_PDF = ROOT / parsing.NDPA["source_file"]
+
+
+@lru_cache
+def ndpa():
+    return parsing.parse_gazette(parsing.NDPA)
+
+
+def ndpa_section(num):
+    return [c for c in ndpa() if c["section"] == num]
+
+
+@pytest.mark.skipif(not NDPA_PDF.exists(), reason="NDPA PDF not downloaded")
+def test_ndpa_sections_titles_parts():
+    firsts = [c for c in ndpa() if c["piece"] is None or c["piece"].startswith("1/")]
+    nums = [c["section"] for c in firsts if c["section"] != "sch1"]
+    assert nums == [str(i) for i in range(1, 67)]
+    assert all(c["section_title"] for c in firsts)
+    s1 = ndpa_section("1")[0]
+    assert (s1["section_title"], s1["part"]) == ("Objectives", "I")
+    assert s1["text"].startswith("(1) The objectives of this Act are to")
+    assert ndpa_section("18")[0]["section_title"] == "Pension"  # statute citation in margin not appended
+    assert ndpa_section("39")[0]["section_title"]  # no margin note in gazette: falls back to arrangement
+    assert ndpa_section("57")[0]["section_title"].endswith("employees of the Commission")
+
+
+@pytest.mark.skipif(not NDPA_PDF.exists(), reason="NDPA PDF not downloaded")
+def test_ndpa_schedule_and_refs():
+    sch = ndpa_section("sch1")
+    assert "ndpa-2023:s8" in sch[0]["cross_refs"]
+    assert "\n1. Subject to the provisions of this Act, the Council may make standing orders" in sch[0]["text"]
+    assert {"ndpa-2023:s24", "ndpa-2023:s25"} <= set(ndpa_section("3")[0]["cross_refs"])
+    assert not any("I, certify" in c["text"] or "EXPLANATORY" in c["text"] for c in ndpa())

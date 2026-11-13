@@ -230,6 +230,117 @@ def parse_constitution(pdf_path=None):
     return _to_chunks(meta, units)
 
 
+NDPA = {
+    "act_id": "ndpa-2023",
+    "act": "Nigeria Data Protection Act 2023",
+    "source_file": "data/raw/ndpa-2023.pdf",
+}
+
+GAZETTE_SECTION = re.compile(r"^(\d+[A-Z]*)\.\s*[—–-]?\s*(.*)$")
+
+
+def parse_gazette(meta, pdf_path=None):
+    """Federal Government Printer layout: bold "N.—(1)" section starts, titles as 9pt margin notes,
+    paragraphs marked by first-line indent, one trailing SCHEDULE."""
+    doc = fitz.open(pdf_path or ROOT / meta["source_file"])
+    units, cur, notes, toc = [], None, [], {}
+    part = part_title = None
+    started = part_pending = sched_title_pending = False
+
+    for line in _lines(doc):
+        pno, text, font, size, x, y, last_font, _ = line
+        if y < 145:
+            continue  # running header ("A 723  2022 No. 37" / short title)
+        if size < 9.5:
+            notes.append((pno, y, text))  # margin note = section title; may come before the body in reading order
+            continue
+        if not started:
+            started = text.startswith("ENACTED by")  # skips the arrangement of sections and long title
+            if m := re.match(r"^(\d+)\.\s+(.+)$", text):
+                toc[m.group(1)] = m.group(2).strip()  # arrangement of sections: fallback titles
+            continue
+        if text.startswith("I, certify, in accordance with"):
+            break  # Clerk's certificate, explanatory memorandum and assent table follow
+        if m := re.match(r"^PART ([IVX]+)\s*[—–-]?\s*(.*)$", text):
+            part, part_title, part_pending = m.group(1), m.group(2), True
+            continue
+        if text == "SCHEDULE":
+            cur = {"suffix": "sch1", "section": "sch1", "part": None, "title_lines": [], "paras": [],
+                   "pages": [pno], "note_refs": [], "start": None}
+            units.append(cur)
+            sched_title_pending = True
+            continue
+        bold = font.endswith("F1")
+        if bold and (m := GAZETTE_SECTION.match(text)) and (cur is None or cur["suffix"] != "sch1"):
+            cur = {"suffix": f"s{m.group(1)}", "section": m.group(1), "part": part, "part_title": part_title,
+                   "title_lines": [], "paras": [m.group(2)], "pages": [pno], "note_refs": [], "start": (pno, y)}
+            units.append(cur)
+            part_pending = False
+            continue
+        if part_pending and text.isupper():
+            part_title += " " + text  # wrapped part heading
+            continue
+        if cur is None:
+            continue
+        if pno not in cur["pages"]:
+            cur["pages"].append(pno)
+        if cur["suffix"] == "sch1":
+            if font.endswith("F2") and text.startswith("Section"):
+                cur["note_refs"].append(text)  # "Section 8(3)": the section this schedule hangs off
+                continue
+            if sched_title_pending and text.isupper():
+                cur["title_lines"].append(text)
+                continue
+            sched_title_pending = False
+            if font.endswith("F2"):
+                cur["paras"].append(text)  # italic sub-heading
+                cur["heading_line"] = True
+                continue
+        margin = 96 if pno % 2 else 163  # shortcut: body margin of this gazette's facing pages; derive per page for other prints
+        after_heading = cur.pop("heading_line", False)
+        if x - margin >= 20 or after_heading or not cur["paras"]:
+            cur["paras"].append(text)  # first lines are indented ~24pt, wrapped lines ~12pt
+        else:
+            cur["paras"][-1] = _append(cur["paras"][-1], text)
+
+    _attach_margin_titles(units, notes)
+    for u in units:
+        if not u["title_lines"] and u["section"] in toc:
+            u["title_lines"] = [toc[u["section"]]]  # e.g. NDPA s39 has no margin note in the gazette
+        u["text"] = "\n".join(re.sub(r"\s+", " ", p).strip() for p in u["paras"])
+        u["lines"], u["body"] = [], []
+        if u["suffix"] == "sch1":
+            u.update(chapter="Schedule", chapter_title=None)
+            title = " ".join(u["title_lines"])
+            u["heading"] = f"{meta['act']}, Schedule: {title}"
+        else:
+            u.update(chapter=None, chapter_title=None)
+            u["heading"] = (f"{meta['act']}, Part {u['part']} ({u['part_title']}), "
+                            f"Section {u['section']}: {' '.join(u['title_lines'])}")
+    return _to_chunks(meta, units)
+
+
+def _attach_margin_titles(units, notes):
+    """Give each margin-note line to the section starting at or just above it on the same page.
+
+    A note begins level with its section and wraps downward; notes with no section beside them
+    ("Commencement.") are dropped.
+    """
+    groups = []  # [page, top_y, last_y, text]
+    for pno, y, text in sorted(notes):
+        if groups and groups[-1][0] == pno and y - groups[-1][2] <= 12:
+            g = groups[-1]
+            g[3] = g[3][:-1] + text if g[3].endswith("-") else f"{g[3]} {text}"  # "Commence-" + "ment."
+            g[2] = y
+        else:
+            groups.append([pno, y, y, text])
+    starts = [u for u in units if u.get("start")]
+    for pno, top, _, text in groups:
+        level = [u for u in starts if u["start"][0] == pno and abs(top - u["start"][1]) <= 6]
+        if level:  # a group lower down is a statute citation ("Act No. 4, 2014"), not a title
+            level[0]["title_lines"] = [text.rstrip(". ")]
+
+
 def _rel_x(pno, x):
     return x - (141.7 if pno % 2 == 0 else 56.7)  # facing pages: left margin alternates
 
@@ -313,7 +424,7 @@ def _note_refs(note):
 def _cross_refs(text, own, valid, act_id):
     refs = []
     for m in CROSS_REF.finditer(text):
-        if m.group(2) and "this Constitution" not in m.group(2):
+        if m.group(2) and " this " not in m.group(2):  # "of this Constitution/Act" stays in-act
             continue  # points into another Act
         for num in re.findall(r"(?<![(\w])(\d+[A-Z]*)(?![\w)])", m.group(1)):
             refs.append(num)
@@ -322,7 +433,7 @@ def _cross_refs(text, own, valid, act_id):
 
 def _schedule_refs(text, sched_ids):
     """Map "Part I of the Second Schedule" / "[Fourth Schedule]" to schedule chunk ids."""
-    out = []
+    out = [s for s in sched_ids if re.search(r"\bthe Schedule to this Act\b", text)]  # acts with one schedule
     for m in SCHEDULE_REF.finditer(text):
         n = ORDINALS.index(m.group(2).upper()) + 1
         parts = re.findall(r"[IVX]+", m.group(1) or "")
@@ -353,8 +464,9 @@ def _to_chunks(meta, units):
             text = "\n".join(t for _, t in paras)
         else:
             title = _join(u["title_lines"]).replace("\n", " ")
-            text = _join(u["body"])
-            heading = f"{meta['act']}, Chapter {u['chapter']} ({u['chapter_title']}), Section {u['section']}: {title}"
+            text = u.get("text") or _join(u["body"])
+            heading = u.get("heading") or (
+                f"{meta['act']}, Chapter {u['chapter']} ({u['chapter_title']}), Section {u['section']}: {title}")
             pieces = _split(text)
         refs = _cross_refs(text, u["section"], valid, act_id) + [r for n in u["note_refs"] for r in _note_refs(n)]
         sch_refs = _schedule_refs(text + "\n" + "\n".join(u["note_refs"]), sched_ids)
@@ -429,7 +541,7 @@ def _split_paras(paras, level=0):
     return _pack(units)
 
 
-PARSERS = {"constitution-1999": parse_constitution}
+PARSERS = {"constitution-1999": parse_constitution, "ndpa-2023": lambda: parse_gazette(NDPA)}
 
 
 def main(out=ROOT / "data/processed/sections.jsonl"):
