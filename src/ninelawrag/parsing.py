@@ -243,7 +243,7 @@ def parse_gazette(meta, pdf_path=None):
     """Federal Government Printer layout: bold "N.—(1)" section starts, titles as 9pt margin notes,
     paragraphs marked by first-line indent, one trailing SCHEDULE."""
     doc = fitz.open(pdf_path or ROOT / meta["source_file"])
-    units, cur, notes, toc = [], None, [], {}
+    units, cur, notes, toc_lines = [], None, [], []
     part = part_title = None
     started = part_pending = sched_title_pending = False
 
@@ -251,27 +251,34 @@ def parse_gazette(meta, pdf_path=None):
         pno, text, font, size, x, y, last_font, _ = line
         if y < 145:
             continue  # running header ("A 723  2022 No. 37" / short title)
-        if size < 9.5:
-            notes.append((pno, y, text))  # margin note = section title; may come before the body in reading order
+        if size < 10.5 and started or size < 9.5:
+            notes.append((pno, y, text))  # margin note = section title (9pt, some 10pt); may precede the body in reading order
             continue
         if not started:
             started = text.startswith("ENACTED by")  # skips the arrangement of sections and long title
-            if m := re.match(r"^(\d+)\.\s+(.+)$", text):
-                toc[m.group(1)] = m.group(2).strip()  # arrangement of sections: fallback titles
+            toc_lines.append((pno, y, text))
             continue
-        if text.startswith("I, certify, in accordance with"):
+        if re.match(r"^I,? certify,? in accordance with", text):
             break  # Clerk's certificate, explanatory memorandum and assent table follow
         if m := re.match(r"^PART ([IVX]+)\s*[—–-]?\s*(.*)$", text):
             part, part_title, part_pending = m.group(1), m.group(2), True
             continue
-        if text == "SCHEDULE":
-            cur = {"suffix": "sch1", "section": "sch1", "part": None, "title_lines": [], "paras": [],
-                   "pages": [pno], "note_refs": [], "start": None}
+        if m := re.fullmatch(rf"(?:({'|'.join(ORDINALS)}) )?SCHEDULE", text):
+            n = ORDINALS.index(m.group(1)) + 1 if m.group(1) else 1
+            existing = [u for u in units if u["suffix"] == f"sch{n}"]
+            if existing:  # heading repeated above each form: keep adding to the same schedule
+                cur = existing[0]
+                continue
+            cur = {"suffix": f"sch{n}", "section": f"sch{n}", "part": None, "title_lines": [], "paras": [],
+                   "pages": [pno], "note_refs": [], "start": None,
+                   "name": f"{m.group(1).title()} Schedule" if m.group(1) else "Schedule"}
             units.append(cur)
             sched_title_pending = True
             continue
-        bold = font.endswith("F1")
-        if bold and (m := GAZETTE_SECTION.match(text)) and (cur is None or cur["suffix"] != "sch1"):
+        in_schedule = cur is not None and cur["suffix"].startswith("sch")
+        margin = 96 if pno % 2 else 163  # shortcut: body margin of these gazettes' facing pages; derive per page for other prints
+        # a section starts with the next expected number on an indented line; bold is unreliable (Electoral s74, s150)
+        if not in_schedule and (m := GAZETTE_SECTION.match(text)) and x - margin >= 20 and _is_next(m.group(1), cur):
             cur = {"suffix": f"s{m.group(1)}", "section": m.group(1), "part": part, "part_title": part_title,
                    "title_lines": [], "paras": [m.group(2)], "pages": [pno], "note_refs": [], "start": (pno, y)}
             units.append(cur)
@@ -284,19 +291,18 @@ def parse_gazette(meta, pdf_path=None):
             continue
         if pno not in cur["pages"]:
             cur["pages"].append(pno)
-        if cur["suffix"] == "sch1":
-            if font.endswith("F2") and text.startswith("Section"):
+        if in_schedule:
+            if re.match(r"^Sections?\s+\d", text) and not cur["paras"]:
                 cur["note_refs"].append(text)  # "Section 8(3)": the section this schedule hangs off
                 continue
-            if sched_title_pending and text.isupper():
+            if sched_title_pending and text.isupper() and not re.match(r"^(SECTION [A-Z]|FORM )", text):  # forms are content
                 cur["title_lines"].append(text)
                 continue
             sched_title_pending = False
-            if font.endswith("F2"):
-                cur["paras"].append(text)  # italic sub-heading
+            if (font.endswith("F2") or "Italic" in font) and x - margin > 40:
+                cur["paras"].append(text)  # centred italic sub-heading (italic defined terms sit at the indent)
                 cur["heading_line"] = True
                 continue
-        margin = 96 if pno % 2 else 163  # shortcut: body margin of this gazette's facing pages; derive per page for other prints
         after_heading = cur.pop("heading_line", False)
         if x - margin >= 20 or after_heading or not cur["paras"]:
             cur["paras"].append(text)  # first lines are indented ~24pt, wrapped lines ~12pt
@@ -304,20 +310,46 @@ def parse_gazette(meta, pdf_path=None):
             cur["paras"][-1] = _append(cur["paras"][-1], text)
 
     _attach_margin_titles(units, notes)
+    toc = _toc_titles(toc_lines)
     for u in units:
         if not u["title_lines"] and u["section"] in toc:
             u["title_lines"] = [toc[u["section"]]]  # e.g. NDPA s39 has no margin note in the gazette
         u["text"] = "\n".join(re.sub(r"\s+", " ", p).strip() for p in u["paras"])
         u["lines"], u["body"] = [], []
-        if u["suffix"] == "sch1":
-            u.update(chapter="Schedule", chapter_title=None)
+        if u["suffix"].startswith("sch"):
+            u.update(chapter=u["name"], chapter_title=None)
             title = " ".join(u["title_lines"])
-            u["heading"] = f"{meta['act']}, Schedule: {title}"
+            u["heading"] = f"{meta['act']}, {u['name']}: {title}"
         else:
             u.update(chapter=None, chapter_title=None)
             u["heading"] = (f"{meta['act']}, Part {u['part']} ({u['part_title']}), "
                             f"Section {u['section']}: {' '.join(u['title_lines'])}")
     return _to_chunks(meta, units)
+
+
+def _is_next(num, cur):
+    """True if section `num` follows the current one (12 -> 13, 12 -> 12A, 12A -> 13)."""
+    if cur is None:
+        return num == "1"
+    prev = int(re.match(r"\d+", cur["section"]).group())
+    base, letter = re.match(r"(\d+)([A-Z]*)", num).groups()
+    return int(base) == prev + 1 and not letter or (int(base) == prev and bool(letter))
+
+
+def _toc_titles(lines):
+    """Arrangement of sections -> {number: title}; the number may be its own text line ("23." + title)."""
+    toc = {}
+    for pno, y, text in lines:
+        if m := re.match(r"^(\d+[A-Z]*)\.\s+(.+)$", text):
+            toc.setdefault(m.group(1), m.group(2).strip())
+        elif m := re.fullmatch(r"(\d+[A-Z]*)\.", text):
+            same_row = [t for p, yy, t in lines if p == pno and abs(yy - y) < 2 and t != text]
+            if same_row:
+                toc.setdefault(m.group(1), same_row[0].strip())
+    return toc
+
+
+CITATION_NOTE = re.compile(rf"^(Act No\.|Cap\.|({'|'.join(o.title() for o in ORDINALS)}) Schedule)")
 
 
 def _attach_margin_titles(units, notes):
@@ -328,16 +360,21 @@ def _attach_margin_titles(units, notes):
     """
     groups = []  # [page, top_y, last_y, text]
     for pno, y, text in sorted(notes):
-        if groups and groups[-1][0] == pno and y - groups[-1][2] <= 12:
+        # title lines are 10.8-12.3pt apart; a citation ("Act No. 4, 2014", "First / Schedule") starts 13.6pt+ lower
+        if groups and groups[-1][0] == pno and y - groups[-1][2] <= 13 and not CITATION_NOTE.match(text):
             g = groups[-1]
-            g[3] = g[3][:-1] + text if g[3].endswith("-") else f"{g[3]} {text}"  # "Commence-" + "ment."
+            if g[3].endswith("-"):  # "Commence-" + "ment." joins; "Vice-" + "Chairman" keeps its hyphen
+                g[3] = g[3] + text if text[:1].isupper() else g[3][:-1] + text
+            else:
+                g[3] = f"{g[3]} {text}"
             g[2] = y
         else:
             groups.append([pno, y, y, text])
     starts = [u for u in units if u.get("start")]
     for pno, top, _, text in groups:
-        level = [u for u in starts if u["start"][0] == pno and abs(top - u["start"][1]) <= 6]
+        level = [u for u in starts if u["start"][0] == pno and abs(top - u["start"][1]) <= 10]
         if level:  # a group lower down is a statute citation ("Act No. 4, 2014"), not a title
+            text = re.sub(rf"\s+({'|'.join(o.title() for o in ORDINALS)}) Schedule$", "", text)  # "... Second / Schedule"
             level[0]["title_lines"] = [text.rstrip(". ")]
 
 
@@ -541,7 +578,17 @@ def _split_paras(paras, level=0):
     return _pack(units)
 
 
-PARSERS = {"constitution-1999": parse_constitution, "ndpa-2023": lambda: parse_gazette(NDPA)}
+ELECTORAL = {
+    "act_id": "electoral-act-2026",
+    "act": "Electoral Act 2026",
+    "source_file": "data/raw/electoral-act-2026.pdf",
+}
+
+PARSERS = {
+    "constitution-1999": parse_constitution,
+    "ndpa-2023": lambda: parse_gazette(NDPA),
+    "electoral-act-2026": lambda: parse_gazette(ELECTORAL),
+}
 
 
 def main(out=ROOT / "data/processed/sections.jsonl"):

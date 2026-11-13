@@ -159,3 +159,41 @@ def test_ndpa_schedule_and_refs():
     assert "\n1. Subject to the provisions of this Act, the Council may make standing orders" in sch[0]["text"]
     assert {"ndpa-2023:s24", "ndpa-2023:s25"} <= set(ndpa_section("3")[0]["cross_refs"])
     assert not any("I, certify" in c["text"] or "EXPLANATORY" in c["text"] for c in ndpa())
+
+
+# --- Electoral Act 2026 (gazette layout, three schedules) -------------------------
+
+ELECTORAL_PDF = ROOT / parsing.ELECTORAL["source_file"]
+
+
+@lru_cache
+def electoral():
+    return parsing.parse_gazette(parsing.ELECTORAL)
+
+
+def electoral_section(num):
+    return [c for c in electoral() if c["section"] == num]
+
+
+@pytest.mark.skipif(not ELECTORAL_PDF.exists(), reason="Electoral Act PDF not downloaded")
+def test_electoral_sections_and_titles():
+    firsts = [c for c in electoral() if c["piece"] is None or c["piece"].startswith("1/")]
+    assert [c["section"] for c in firsts if not c["section"].startswith("sch")] == [str(i) for i in range(1, 157)]
+    assert all(c["section_title"] for c in firsts)
+    assert electoral_section("74")[0]["text"].startswith("(1) The Resident Electoral Commissioner")  # number not bold
+    assert electoral_section("150")[0]["section_title"] == "Delegation of powers of the Commission"  # "1" + bold "50."
+    assert electoral_section("110")[0]["section_title"] == "Election of Area Council Chairman"  # 10pt margin note
+    assert "Election of Area" not in electoral_section("110")[0]["text"]
+    assert electoral_section("120")[0]["section_title"] == "Disorderly behavior at political meetings"
+    assert electoral_section("143")[0]["section_title"] == "Rules of procedure for election petition"  # citation dropped
+    assert electoral_section("103")[0]["section_title"].startswith("Election to offices of Chairman, Vice-Chairman")
+
+
+@pytest.mark.skipif(not ELECTORAL_PDF.exists(), reason="Electoral Act PDF not downloaded")
+def test_electoral_schedules():
+    ids = {c["id"] for c in electoral()}
+    assert {"electoral-act-2026:sch1", "electoral-act-2026:sch2", "electoral-act-2026:sch3"} <= ids
+    assert len([c for c in electoral() if c["id"].endswith(":sch1")]) > 1  # forms TF 001-008 stay in sch1
+    assert "electoral-act-2026:s143" in electoral_section("sch1")[0]["cross_refs"]
+    assert electoral_section("sch3")[0]["text"].split("\n")[1:3] == ["SECTION A", "FORM EC. 1"]
+    assert not any("I certify" in c["text"] or "EXPLANATORY" in c["text"] for c in electoral())
