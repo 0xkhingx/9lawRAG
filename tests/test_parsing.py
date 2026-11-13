@@ -183,7 +183,7 @@ def test_electoral_sections_and_titles():
     assert electoral_section("74")[0]["text"].startswith("(1) The Resident Electoral Commissioner")  # number not bold
     assert electoral_section("150")[0]["section_title"] == "Delegation of powers of the Commission"  # "1" + bold "50."
     assert electoral_section("110")[0]["section_title"] == "Election of Area Council Chairman"  # 10pt margin note
-    assert "Election of Area" not in electoral_section("110")[0]["text"]
+    assert all("Election of Area" not in c["text"].split("\n", 1)[1] for c in electoral_section("110"))  # body, not heading
     assert electoral_section("120")[0]["section_title"] == "Disorderly behavior at political meetings"
     assert electoral_section("143")[0]["section_title"] == "Rules of procedure for election petition"  # citation dropped
     assert electoral_section("103")[0]["section_title"].startswith("Election to offices of Chairman, Vice-Chairman")
