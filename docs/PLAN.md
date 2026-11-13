@@ -1,0 +1,97 @@
+# Build Plan: Nigerian Legislation Q&A
+
+A retrieval-augmented Q&A tool over Nigerian legislation that answers only from the
+law's text and cites every claim to a specific section. Roughly 5–6 weeks part-time.
+
+Each phase has a "done when" line. Don't start the next phase until it's met.
+
+---
+
+## Phase 1: Scope and corpus (week 1)
+
+Corpus: the 1999 Constitution (as amended) plus 4–5 acts people actually ask about.
+Final list: Nigeria Data Protection Act 2023, Labour Act, Electoral Act 2022, CAMA 2020.
+
+- [ ] Download current amended versions; record source and version in `data/SOURCES.md`
+- [ ] Inspect each PDF's layout (headers, footers, marginal notes, columns)
+- [ ] Write the parser (PyMuPDF), starting with the Constitution
+- [ ] Split on section boundaries; capture chapter, part, section, title
+- [ ] Extract cross-references ("subject to section 45", etc.) into `cross_refs`
+- [ ] Split over-long sections at subsection boundaries, with headings prepended
+- [ ] Unit tests for the parser on known tricky sections
+- [ ] Hand spot-check ~30 random chunks against the PDFs
+
+**Done when:** `data/processed/sections.jsonl` covers every act, and the spot-check
+finds no merged, truncated or mislabelled sections.
+
+## Phase 2: Evaluation set, before the system (weeks 1–2)
+
+Write 100–150 questions with verified gold section references. LLM drafting is fine;
+every question gets checked by hand.
+
+- [ ] Direct questions
+- [ ] Plain-language phrasings
+- [ ] Pidgin phrasings
+- [ ] Multi-section and cross-reference questions
+- [ ] Unanswerable questions (outside the corpus)
+- [ ] Split into dev (~40) and test (rest), balanced across types
+
+**Done when:** `eval/questions.jsonl` is complete, verified, and split.
+
+## Phase 3: Retrieval experiments (weeks 2–3)
+
+Measure every stage with recall@5 and MRR, overall and per question type.
+
+- [ ] BM25 baseline
+- [ ] Dense embeddings (BGE or E5 via sentence-transformers) — Colab
+- [ ] Hybrid retrieval with reciprocal rank fusion
+- [ ] Cross-encoder reranker on top — Colab
+- [ ] Cross-reference expansion: fetch sections that retrieved sections point to;
+      measure the effect on multi-section questions
+- [ ] Stretch: fine-tune the embedding model if plain-language/Pidgin recall is weak
+
+**Done when:** a comparison table of all variants exists in `results/`, and one
+configuration is chosen (on dev) for Phase 4.
+
+## Phase 4: Generation and faithfulness (weeks 3–4)
+
+- [ ] Prompt: answer only from retrieved sections, cite each claim, refuse when
+      nothing relevant is retrieved
+- [ ] Faithfulness: is each claim supported by its cited section?
+- [ ] Citation accuracy: are the cited sections the correct ones?
+- [ ] Correct refusal rate on unanswerable questions
+- [ ] LLM-as-judge for scale; hand-check a sample and report agreement rate
+- [ ] Final numbers on the test split
+
+**Done when:** all three metrics are reported on test, with judge agreement.
+
+## Phase 5: The product (weeks 4–5)
+
+- [ ] FastAPI service wrapping the pipeline
+- [ ] Vector store: Qdrant (local Docker or Qdrant Cloud) or pgvector
+- [ ] Next.js frontend; every citation clickable, opening the section text beside
+      the answer
+- [ ] Clear "information, not legal advice" notice
+- [ ] Deployed and publicly reachable
+
+**Done when:** someone else can ask a question and verify the answer from the cited
+text without help.
+
+## Phase 6: Case study (weeks 5–6)
+
+- [ ] Headline numbers first (retrieval accuracy, faithfulness rate)
+- [ ] Retrieval comparison table
+- [ ] Why structure-aware chunking and cross-reference expansion matter
+- [ ] "Where it fails": real examples (amended sections, vague questions, long
+      cross-reference chains)
+- [ ] README with setup instructions that work from a clean clone
+
+**Done when:** published and linked from the portfolio.
+
+---
+
+## Workflow
+
+Build locally with Claude Code. GPU jobs run on Colab: clone the repo, run the
+experiment script, push metrics back to `results/`, and pull locally to analyze.
+Embedding vectors go to Drive or Qdrant Cloud, never into Git.

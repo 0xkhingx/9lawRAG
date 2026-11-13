@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Never commit vectors, weights or vector DBs (see CLAUDE.md)
+*.npy
+*.npz
+*.faiss
+*.index
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.parquet
+*.lance
+qdrant_storage/
+embeddings/
+models/
+vectors/
+chroma*/
+
+# Source PDFs are large; record provenance in data/SOURCES.md instead
+data/raw/*.pdf
+
+# Web
+web/node_modules/
+web/.next/
+.env*
