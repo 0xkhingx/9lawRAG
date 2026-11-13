@@ -10,7 +10,7 @@ Each phase has a "done when" line. Don't start the next phase until it's met.
 ## Phase 1: Scope and corpus (week 1)
 
 Corpus: the 1999 Constitution (as amended) plus 4–5 acts people actually ask about.
-Final list: Nigeria Data Protection Act 2023, Labour Act, Electoral Act 2022, CAMA 2020.
+Final list: Nigeria Data Protection Act 2023, Labour Act, Electoral Act 2026 (replaced the 2022 Act), CAMA 2020.
 
 - [ ] Download current amended versions; record source and version in `data/SOURCES.md`
 - [ ] Inspect each PDF's layout (headers, footers, marginal notes, columns)
