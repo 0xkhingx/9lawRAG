@@ -36,3 +36,18 @@ Automated check already done: every paragraph of every chunk appears verbatim on
 | ☐ | `constitution-1999:s291` |  | Tenure of office and pension rights of judicial of | VII / IV | 196, 197 | (1) A judicial officer appointed to any of th… | … of the Federation or of a State shall apply. |
 | ☐ | `constitution-1999:s298` |  | Capital of the Federation | VIII / I | 201 | The Federal Capital Territory, Abuja shall be… | …and seat of the Government of the Federation. |
 | ☐ | `constitution-1999:s306` |  | Resignations | VIII / II | 205 | (1) Save as otherwise provided in this sectio… | …Speaker of the legislative house in question. |
+
+## Schedules and preamble (8 random, seed 13)
+
+Also check: the First Schedule table sums to 769 LGAs by comma count vs 768 in s3(6). Find the row with one too many.
+
+| ✓ | id | piece | title | PDF pages |
+|---|---|---|---|---|
+| ☐ | `constitution-1999:sch2-p2` | 7/7 | Concurrent Legislative List | 234, 235, 236, 237, 238, 239, 240, 241 |
+| ☐ | `constitution-1999:sch3-p1` | 1/13 | Federal Executive Bodies (established by section 1 | 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256 |
+| ☐ | `constitution-1999:sch5-p2` |  | Public Officers for the purposes of the Code of co | 271, 272 |
+| ☐ | `constitution-1999:sch7` | 3/5 | Oaths | 274, 275, 276, 277 |
+| ☐ | `constitution-1999:sch2-p2` | 2/7 | Concurrent Legislative List | 234, 235, 236, 237, 238, 239, 240, 241 |
+| ☐ | `constitution-1999:sch5-p1` | 6/7 | Code of Conduct for Public Officers | 264, 265, 266, 267, 268, 269, 270, 271 |
+| ☐ | `constitution-1999:sch2-p2` | 5/7 | Concurrent Legislative List | 234, 235, 236, 237, 238, 239, 240, 241 |
+| ☐ | `constitution-1999:sch5-p1` | 7/7 | Code of Conduct for Public Officers | 264, 265, 266, 267, 268, 269, 270, 271 |

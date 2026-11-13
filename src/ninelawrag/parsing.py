@@ -1,4 +1,7 @@
-"""Parse legislation PDFs into section chunks (see CLAUDE.md for the schema).
+"""Parse legislation PDFs into chunks (see CLAUDE.md for the schema).
+
+Constitution ids: sections `constitution-1999:s35`, schedules `constitution-1999:sch2-p1`
+(Second Schedule, Part I) or `constitution-1999:sch4` (no parts), and `constitution-1999:preamble`.
 
 Run: python -m ninelawrag.parsing   -> writes data/processed/sections.jsonl
 """
@@ -18,41 +21,74 @@ CONSTITUTION = {
     "source_file": "data/raw/constitution-1999.pdf",
 }
 
+ORDINALS = ["FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH"]
+ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4}
 SECTION_HEAD = re.compile(r"^(\d+[A-Z]*)\.\s*(.*)$")
+SCHEDULE_HEAD = re.compile(rf"^({'|'.join(ORDINALS)}) SCHEDULE$")
 SUBPART = re.compile(r"^[A-Z]{1,2}\s*[-–—.]")
 SUBSECTION_START = re.compile(r"^(\((\d+[A-Z]*|[a-z]{1,2}|[ivx]+)\)|“)")  # (1), (a), (iv), or a “defined term”
 CROSS_REF = re.compile(
     r"\b[Ss]ections?\s+((?:\d+[A-Z]*(?:\s*\([0-9a-zA-Z]+\))*(?:\s*(?:,|and|or|to|-)\s*)?)+)"
     r"(\s+of\s+the\s+\w[\w\s,()]*?(?:Act|Law|Decree|Code)\b)?"
 )
-NOTE_REF = re.compile(r"^\[Sections?\s+(\d+[A-Z]*)")
+SCHEDULE_REF = re.compile(
+    r"(?:\bParts?\s+([IVX]+(?:\s*(?:,|and)\s*[IVX]+)*)\s*(?:,\s*)?(?:of\s+)?(?:the\s+)?(?:said\s+)?)?"
+    r"\b(First|Second|Third|Fourth|Fifth|Sixth|Seventh)\s+Schedule"
+)
+PARA_GAP = 20  # wrapped lines are 15pt apart, paragraphs 30pt
 
 
 def _lines(doc):
-    """Yield (page_no, kind, text, font, size) for each text line, headers/footers dropped."""
+    """Yield (page_no, text, font, size, x, y, last_font) per text line, running headers/footers dropped.
+
+    A line whose spans have a wide horizontal gap is yielded as separate pieces (table cells on one line).
+    """
     for pno, page in enumerate(doc, start=1):
         footer_y = page.rect.height - 30
-        for block in page.get_text("dict")["blocks"]:
+        for block in page.get_text("rawdict")["blocks"]:
             for line in block.get("lines", []):
-                text = "".join(s["text"] for s in line["spans"]).replace("\t", " ").strip()
-                if not text or line["bbox"][1] > footer_y:
+                if line["bbox"][1] > footer_y:
                     continue
-                span = line["spans"][0]
-                yield pno, text, span["font"], round(span["size"])
+                # split where two visible characters are >25pt apart (e.g. "Adamawa      Demsa, ...")
+                groups, last_x1 = [[]], None
+                for span in line["spans"]:
+                    for ch in span["chars"]:
+                        visible = ch["c"].strip()
+                        if visible and last_x1 is not None and ch["bbox"][0] - last_x1 > 25:
+                            groups.append([])
+                        groups[-1].append((ch["c"], span, ch["bbox"][0]))
+                        if visible:
+                            last_x1 = ch["bbox"][2]
+                for chars in groups:
+                    text = "".join(c for c, _, _ in chars).replace("\t", " ").strip()
+                    if not text:
+                        continue
+                    shown = [(span, x) for c, span, x in chars if c.strip()]
+                    first, x0 = shown[0]
+                    raw = "".join(c for c, _, _ in chars).replace("\t", " ")
+                    lead = len(raw) - len(raw.lstrip())
+                    words = [(i - lead, x) for i, (c, _, x) in enumerate(chars)
+                             if c.strip() and (i == 0 or not chars[i - 1][0].strip()) and i >= lead]
+                    yield (pno, text, first["font"], round(first["size"]), x0, line["bbox"][1],
+                           shown[-1][0]["font"], words)
 
 
 def _classify(text, font, size):
     bold = "Black" in font or "Heavy" in font
+    if "Heavy" in font and size >= 12:
+        return "stop"  # PLAC back page
     if bold and size <= 9:
         return "amend_note"  # PLAC's "[Section X is altered by ...]" annotations
-    if size == 10 and text.startswith("["):
+    if (size == 10 and (text.startswith("[") or text.endswith("]"))) or re.fullmatch(r"\[[^\]]*\]", text):
         return "xref_note"  # marginal cross-reference, e.g. "[Part I First Schedule]"
     if bold and text.startswith("CHAPTER "):
         return "chapter"
     if bold and re.fullmatch(r"PART [IVX]+", text):
         return "part"
     if bold and text == "SCHEDULES":
-        return "end"
+        return "schedules"
+    if bold and SCHEDULE_HEAD.match(text):
+        return "schedule"
     if bold and size == 11 and SECTION_HEAD.match(text):
         return "section"
     if bold and size == 11:
@@ -62,77 +98,216 @@ def _classify(text, font, size):
     return "body"
 
 
+def _append(prev, line):
+    """Join a wrapped line onto the previous one."""
+    if prev.endswith("­"):  # soft hyphen = typesetting line break, not text
+        return prev[:-1] + line
+    return prev + ("" if prev.endswith("-") else " ") + line
+
+
 def _join(lines):
     """Join wrapped lines; keep each subsection/paragraph on its own line."""
     out = []
     for line in lines:
         if out and not SUBSECTION_START.match(line):
-            if out[-1].endswith("­"):  # soft hyphen = typesetting line break, not text
-                out[-1] = out[-1][:-1] + line
-            else:
-                out[-1] = out[-1] + ("" if out[-1].endswith("-") else " ") + line
+            out[-1] = _append(out[-1], line)
         else:
             out.append(line)
     return "\n".join(re.sub(r"\s+", " ", l).strip() for l in out)
 
 
+def _new_unit(suffix, pages, **fields):
+    return {"suffix": suffix, "lines": [], "title_lines": [], "body": [], "pages": pages,
+            "note_refs": [], **fields}
+
+
 def parse_constitution(pdf_path=None):
     meta = CONSTITUTION
     doc = fitz.open(pdf_path or ROOT / meta["source_file"])
-    sections, cur = [], None
+    units, cur = [], None
     chapter = chapter_title = part = None
-    started = False
-    pending = None  # which heading the next italic/bold line continues: "chapter" | "part" | "subpart" | "title"
+    mode = "toc"  # toc -> preamble -> body -> schedules
+    pending = None  # what the next italic/bold line continues: "chapter" | "part" | "subpart" | "title" | "sched_title" | "part_title"
+    sched = sched_title = None
+    sched_notes, last_title_y = [], None
 
-    for pno, text, font, size in _lines(doc):
+    for line in _lines(doc):
+        pno, text, font, size, x, y, last_font, _ = line
         kind = _classify(text, font, size)
-        if not started:
-            started = text.startswith("DO HEREBY MAKE, ENACT")  # end of preamble; the TOC reuses heading styles
-            continue
-        if kind == "end":
+        if kind == "stop":
             break
+        if mode == "toc":
+            if text.startswith("WE the people"):  # the TOC reuses heading styles, so key on the preamble text
+                mode = "preamble"
+                cur = _new_unit("preamble", [pno], chapter=None, chapter_title=None, part=None,
+                                section="preamble", title="Preamble")
+                units.append(cur)
+                cur["lines"].append(line)
+            continue
+        if mode == "preamble":
+            if kind != "chapter":
+                cur["lines"].append(line)
+                continue
+            mode, cur = "body", None
         if kind == "amend_note":
             continue
         if kind == "xref_note":
-            if cur and (m := NOTE_REF.match(text)):
-                cur["note_refs"].append(m.group(1))
+            target = cur["note_refs"] if cur else sched_notes
+            target.append(text)
             continue
-        if kind == "chapter":
-            chapter, chapter_title, part, pending = text.split()[1], None, None, "chapter"
+        if kind == "schedules":
+            mode, cur = "schedules", None
+            continue
+
+        if mode == "body":
+            if kind == "chapter":
+                chapter, chapter_title, part, pending = text.split()[1], None, None, "chapter"
+                continue
+            if kind == "part":
+                part, pending = text.split()[1], "part"
+                continue
+            if kind == "italic" and pending in ("chapter", "part", "subpart"):
+                if pending == "chapter":
+                    chapter_title = f"{chapter_title} {text}" if chapter_title else text
+                elif pending == "part" and SUBPART.match(text):
+                    pending = "subpart"
+                continue
+            if kind == "italic" and SUBPART.match(text) and (cur is None or cur["body"]):
+                pending = "subpart"
+                continue
+            if kind == "section":
+                num, title = SECTION_HEAD.match(text).groups()
+                cur = _new_unit(f"s{num}", [pno], chapter=chapter, chapter_title=chapter_title,
+                                part=part, section=num)
+                cur["title_lines"] = [title] if title else []
+                units.append(cur)
+                pending = "title"
+                continue
+            if cur is None:
+                continue
+            if kind == "bold" and pending == "title" and not text.startswith("("):
+                cur["title_lines"].append(text)
+                continue
+            pending = None
+            cur["body"].append(text)
+            if pno not in cur["pages"]:
+                cur["pages"].append(pno)
+            continue
+
+        # --- schedules ---
+        if kind == "schedule":
+            sched = ORDINALS.index(SCHEDULE_HEAD.match(text).group(1)) + 1
+            sched_title, part, cur, sched_notes = None, None, None, []
+            pending, last_title_y = "sched_title", y
             continue
         if kind == "part":
-            part, pending = text.split()[1], "part"
+            part = text.split()[1]
+            cur = _new_unit(f"sch{sched}-p{ROMAN[part]}", [pno], chapter=f"{ORDINALS[sched - 1].title()} Schedule",
+                            chapter_title=sched_title, part=part, section=f"sch{sched}-p{ROMAN[part]}")
+            cur["note_refs"] = list(sched_notes)
+            units.append(cur)
+            pending, last_title_y = "part_title", y
             continue
-        if kind == "italic" and pending in ("chapter", "part", "subpart"):
-            if pending == "chapter":
-                chapter_title = f"{chapter_title} {text}" if chapter_title else text
-            elif pending == "part" and SUBPART.match(text):
-                pending = "subpart"
-            continue
-        if kind == "italic" and SUBPART.match(text) and (cur is None or cur["body"]):
-            pending = "subpart"
-            continue
-        if kind == "section":
-            num, title = SECTION_HEAD.match(text).groups()
-            cur = {
-                "section": num, "title_lines": [title] if title else [], "body": [],
-                "pages": [pno], "chapter": chapter, "chapter_title": chapter_title,
-                "part": part, "note_refs": [],
-            }
-            sections.append(cur)
-            pending = "title"
-            continue
-        if cur is None:
-            continue  # preamble; not chunked yet
-        if kind == "bold" and pending == "title" and not text.startswith("("):
-            cur["title_lines"].append(text)
-            continue
+        if kind == "italic" and pending in ("sched_title", "part_title"):
+            is_first = not (cur["title_lines"] if pending == "part_title" else sched_title)
+            if text != "Item" and (is_first or y - last_title_y <= 18):  # wrapped title line; "Item" is a column label
+                if pending == "sched_title":
+                    sched_title = f"{sched_title} {text}" if sched_title else text
+                else:
+                    cur["title_lines"].append(text)
+                last_title_y = y
+                continue
         pending = None
-        cur["body"].append(text)
+        if cur is None:  # schedule without parts
+            cur = _new_unit(f"sch{sched}", [pno], chapter=f"{ORDINALS[sched - 1].title()} Schedule",
+                            chapter_title=sched_title, part=None, section=f"sch{sched}")
+            cur["note_refs"] = list(sched_notes)
+            units.append(cur)
+        cur["lines"].append(line)
         if pno not in cur["pages"]:
             cur["pages"].append(pno)
 
-    return _to_chunks(meta, sections)
+    return _to_chunks(meta, units)
+
+
+def _rel_x(pno, x):
+    return x - (141.7 if pno % 2 == 0 else 56.7)  # facing pages: left margin alternates
+
+
+def _paras(lines, tables=False):
+    """Turn raw schedule/preamble lines into (level, text) paragraphs.
+
+    level 0 = italic sub-heading, 1 = numbered item, 2 = other paragraph.
+    With tables=True, a row of 2+ italic headers on one line starts a table; rows become "a | b | c".
+    """
+    paras, prev, i = [], None, 0
+    while i < len(lines):
+        pno, text, font, size, x, y, last_font, _ = lines[i]
+        kind = _classify(text, font, size)
+        same_row = [l for l in lines[i:] if l[0] == pno and abs(l[5] - y) < 2 and "Oblique" in l[2]]
+        if tables and kind == "italic" and len(same_row) >= 2:
+            i, rows = _table(lines, i, same_row)
+            paras += [(2, r) for r in rows]
+            prev = None
+            continue
+        item = kind in ("section", "bold") and SECTION_HEAD.match(text)
+        bold = kind in ("section", "bold")
+        new = (prev is None or kind == "italic" or prev[2] == "italic" or item
+               or (prev[3] and not bold)  # end of an all-bold item title, e.g. "1. Conflict of interest with duty"
+               or SUBSECTION_START.match(text) or (pno == prev[0] and y - prev[1] > PARA_GAP))
+        if new:
+            paras.append([0 if kind == "italic" else 1 if item else 2, text])
+        else:
+            paras[-1][1] = _append(paras[-1][1], text)
+        prev = (pno, y, kind, "Black" in last_font or "Heavy" in last_font)
+        i += 1
+    return [(lvl, re.sub(r"\s+", " ", t).strip()) for lvl, t in paras]
+
+
+def _table(lines, i, header):
+    """Rebuild a table. A row starts where a first-column line shares its y with a last-column line."""
+    starts = sorted(_rel_x(l[0], l[4]) for l in header)
+    bounds = [s - 3 for s in starts[1:]]  # a column begins where its header begins; cell text never starts left of it
+    col = lambda l: sum(_rel_x(l[0], l[4]) > b for b in bounds)
+    rows = [[l[1] for l in sorted(header, key=lambda l: l[4])]]
+    i += len(header)
+    body = []
+    while i < len(lines) and _classify(lines[i][1], lines[i][2], lines[i][3]) == "body":
+        l = lines[i]
+        # a cell can run into the next column on the same text line ("Adamawa Demsa, ..."): cut at column edges
+        cuts, current = [(0, l[4])], col(l)
+        for idx, wx in l[7]:
+            c = sum(_rel_x(l[0], wx) > b for b in bounds)
+            if c > current:
+                cuts.append((idx, wx))
+                current = c
+        for (start, x), (end, _) in zip(cuts, cuts[1:] + [(len(l[1]), None)]):
+            if seg := l[1][start:end].strip():
+                body.append((l[0], seg, l[2], l[3], x, l[5], l[6], []))
+        i += 1
+    last = len(starts) - 1
+    anchors = {(l[0], round(l[5])) for l in body if col(l) == last}
+    cells = None
+    for l in sorted(body, key=lambda l: (l[0], l[5], l[4])):
+        if col(l) == 0 and any(p == l[0] and abs(ay - l[5]) < 2 for p, ay in anchors):
+            cells = [[] for _ in starts]
+            rows.append(cells)
+        if cells is not None:
+            cells[col(l)].append(l[1])
+    out = []
+    for r in rows:
+        if isinstance(r[0], list):
+            r = [" ".join(_join(c).split("\n")) if c else "" for c in r]
+        out.append(" | ".join(r))
+    return i, out
+
+
+def _note_refs(note):
+    """Pull section numbers out of a "[Section(s) ...]" note."""
+    if not re.match(r"^\[?Sections?\b", note):
+        return []
+    body = re.sub(r"\([0-9a-zA-Z]+\)", "", note)
+    return re.findall(r"\b(\d+[A-Z]*)\b", body)
 
 
 def _cross_refs(text, own, valid, act_id):
@@ -145,31 +320,60 @@ def _cross_refs(text, own, valid, act_id):
     return refs
 
 
-def _to_chunks(meta, sections):
+def _schedule_refs(text, sched_ids):
+    """Map "Part I of the Second Schedule" / "[Fourth Schedule]" to schedule chunk ids."""
+    out = []
+    for m in SCHEDULE_REF.finditer(text):
+        n = ORDINALS.index(m.group(2).upper()) + 1
+        parts = re.findall(r"[IVX]+", m.group(1) or "")
+        wanted = [f"sch{n}-p{ROMAN[p]}" for p in parts if p in ROMAN] or [
+            s for s in sched_ids if s == f"sch{n}" or s.startswith(f"sch{n}-")]
+        out += [s for s in wanted if s in sched_ids]
+    return out
+
+
+def _ref_key(ref):
+    suffix = ref.split(":", 1)[1]
+    m = re.match(r"s(\d+)", suffix)
+    return (0, int(m.group(1)), suffix) if m else (1, 0, suffix)
+
+
+def _to_chunks(meta, units):
     act_id = meta["act_id"]
-    valid = {s["section"] for s in sections}
+    valid = {u["section"] for u in units if u["suffix"].startswith("s") and not u["suffix"].startswith("sch")}
+    sched_ids = {u["suffix"] for u in units if u["suffix"].startswith("sch")}
     chunks = []
-    for s in sections:
-        title = _join(s["title_lines"]).replace("\n", " ")
-        text = _join(s["body"])
-        refs = _cross_refs(text, s["section"], valid, act_id) + s["note_refs"]
+    for u in units:
+        if u["lines"]:  # schedules and preamble
+            paras = _paras(u["lines"], tables=u["suffix"].startswith("sch1"))
+            title = (_join(u["title_lines"]).replace("\n", " ") or u.get("title") or u["chapter_title"]
+                     or f"{u['chapter']}, Part {u['part']}")  # e.g. First Schedule Part II has no printed title
+            heading = f"{meta['act']}, {u['chapter']}" + (f", Part {u['part']}" if u["part"] else "") + f": {title}"
+            pieces = _split_paras(paras)
+            text = "\n".join(t for _, t in paras)
+        else:
+            title = _join(u["title_lines"]).replace("\n", " ")
+            text = _join(u["body"])
+            heading = f"{meta['act']}, Chapter {u['chapter']} ({u['chapter_title']}), Section {u['section']}: {title}"
+            pieces = _split(text)
+        refs = _cross_refs(text, u["section"], valid, act_id) + [r for n in u["note_refs"] for r in _note_refs(n)]
+        sch_refs = _schedule_refs(text + "\n" + "\n".join(u["note_refs"]), sched_ids)
         cross_refs = sorted(
-            {f"{act_id}:s{r}" for r in refs if r in valid and r != s["section"]},
-            key=lambda x: (int(re.match(r"\d+", x.split(":s")[1]).group()), x),
+            {f"{act_id}:s{r}" for r in refs if r in valid and r != u["section"]}
+            | {f"{act_id}:{s}" for s in sch_refs if s != u["suffix"]},
+            key=_ref_key,
         )
         base = {
             "act_id": act_id, "act": meta["act"],
-            "chapter": s["chapter"], "chapter_title": s["chapter_title"], "part": s["part"],
-            "section": s["section"], "section_title": title,
-            "cross_refs": cross_refs, "source_file": meta["source_file"], "source_pages": s["pages"],
+            "chapter": u["chapter"], "chapter_title": u["chapter_title"], "part": u["part"],
+            "section": u["section"], "section_title": title,
+            "cross_refs": cross_refs, "source_file": meta["source_file"], "source_pages": u["pages"],
         }
-        pieces = _split(text)
         for i, piece in enumerate(pieces, start=1):
-            chunk = {"id": f"{act_id}:s{s['section']}", **base}
+            chunk = {"id": f"{act_id}:{u['suffix']}", **base}
             if len(pieces) == 1:
                 chunk.update(piece=None, text=piece)
             else:
-                heading = f"{meta['act']}, Chapter {s['chapter']} ({s['chapter_title']}), Section {s['section']}: {title}"
                 chunk.update(piece=f"{i}/{len(pieces)}", text=f"{heading}\n{piece}")
             chunks.append({k: chunk[k] for k in CHUNK_KEYS})
     return chunks
@@ -177,6 +381,18 @@ def _to_chunks(meta, sections):
 
 CHUNK_KEYS = ["id", "act_id", "act", "chapter", "chapter_title", "part", "section", "section_title",
               "piece", "text", "cross_refs", "source_file", "source_pages"]
+
+
+def _pack(units):
+    """Greedily pack text units into pieces of at most MAX_WORDS (a single oversize unit stays whole)."""
+    pieces, cur = [], []
+    for u in units:
+        if cur and len(" ".join(cur + [u]).split()) > MAX_WORDS:
+            pieces.append("\n".join(cur))
+            cur = []
+        cur.append(u)
+    pieces.append("\n".join(cur))
+    return pieces
 
 
 def _split(text):
@@ -192,14 +408,25 @@ def _split(text):
     units.append("\n".join(buf))
     # a single over-long subsection (e.g. s318(1) definitions) falls back to its paragraph lines
     units = [part for u in units for part in (u.split("\n") if len(u.split()) > MAX_WORDS else [u])]
-    pieces, cur = [], []
-    for u in units:
-        if cur and len(" ".join(cur + [u]).split()) > MAX_WORDS:
-            pieces.append("\n".join(cur))
-            cur = []
-        cur.append(u)
-    pieces.append("\n".join(cur))
-    return pieces
+    return _pack(units)
+
+
+def _split_paras(paras, level=0):
+    """Split schedule paragraphs at sub-headings, then numbered items, then single paragraphs."""
+    text = "\n".join(t for _, t in paras)
+    if len(text.split()) <= MAX_WORDS or level > 2:
+        return [text] if level == 0 else [text]
+    groups = []
+    for lvl, t in paras:
+        if lvl <= level or not groups:
+            groups.append([])
+        groups[-1].append((lvl, t))
+    if len(groups) == 1:
+        return _split_paras(paras, level + 1)
+    units = [u for g in groups for u in (_split_paras(g, level + 1)
+                                         if len(" ".join(t for _, t in g).split()) > MAX_WORDS else
+                                         ["\n".join(t for _, t in g)])]
+    return _pack(units)
 
 
 PARSERS = {"constitution-1999": parse_constitution}

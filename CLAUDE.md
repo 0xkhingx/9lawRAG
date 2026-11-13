@@ -68,6 +68,10 @@ tests/
 
 `piece` is null for whole sections, or e.g. `"1/2"` when a long section was split.
 IDs use the form `<act_id>:s<section>`; subsections, when needed, as `s35(4)`.
+Schedules use `<act_id>:sch<N>-p<part>` (e.g. `constitution-1999:sch2-p1` = Second Schedule,
+Part I) or `<act_id>:sch<N>` when the schedule has no parts; the preamble is `<act_id>:preamble`.
+For these, `chapter` holds the schedule name ("Second Schedule"), `section` holds the id suffix,
+and table rows are written as `cell | cell | cell`.
 
 ## Eval set (`eval/questions.jsonl`)
 

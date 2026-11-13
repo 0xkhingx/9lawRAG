@@ -46,7 +46,8 @@ def test_split_never_cuts_inside_subsection():
 
 @needs_pdf
 def test_all_sections_present_once():
-    firsts = [c["section"] for c in chunks() if c["piece"] in (None,) or c["piece"].startswith("1/")]
+    firsts = [c["section"] for c in chunks()
+              if re.fullmatch(r"\d+[A-Z]*", c["section"]) and (c["piece"] is None or c["piece"].startswith("1/"))]
     assert len(firsts) == len(set(firsts))
     assert {int(re.match(r"\d+", s).group()) for s in firsts} == set(range(1, 321))
     assert {"16A", "225A", "254A", "254F"} <= set(firsts)  # inserted by alterations
@@ -97,3 +98,27 @@ def test_long_sections_split_with_heading():
 def test_cross_refs():
     assert {"constitution-1999:s33", "constitution-1999:s35", "constitution-1999:s305"} <= set(
         by_section("45")[0]["cross_refs"])
+
+
+@needs_pdf
+def test_schedules_and_preamble_present():
+    ids = {c["id"].split(":")[1] for c in chunks()}
+    assert {"preamble", "sch1-p1", "sch1-p2", "sch2-p1", "sch2-p2", "sch2-p3", "sch3-p1", "sch3-p2",
+            "sch3-p3", "sch4", "sch5-p1", "sch5-p2", "sch6", "sch7"} <= ids
+    excl = [c for c in chunks() if c["id"].endswith(":sch2-p1")]
+    assert excl[0]["section_title"] == "Exclusive Legislative List"
+    assert "34. Labour, including trade unions" in "\n".join(c["text"] for c in excl)
+
+
+@needs_pdf
+def test_state_table_rows():
+    rows = [l for c in chunks() if c["id"].endswith(":sch1-p1") for l in c["text"].split("\n") if " | " in l]
+    assert len(rows) == 37  # header + 36 states
+    assert rows[2].startswith("Adamawa | Demsa, Fufore") and rows[2].endswith("| Yola")  # cell shared a text line
+    assert rows[3].startswith("Akwa Ibom | Abak")  # state name wrapped over two lines
+
+
+@needs_pdf
+def test_schedule_cross_refs():
+    s4 = by_section("4")[0]["cross_refs"]
+    assert "constitution-1999:sch2-p1" in s4 and "constitution-1999:sch2-p2" in s4
