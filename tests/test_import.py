@@ -1,5 +1,5 @@
-import naijalaw
+import ninelawrag
 
 
 def test_import():
-    assert naijalaw.__doc__
+    assert ninelawrag.__doc__

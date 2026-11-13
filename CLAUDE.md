@@ -21,7 +21,7 @@ data/
   processed/      # sections.jsonl and other parsed outputs
 eval/
   questions.jsonl # the eval set
-src/naijalaw/     # library code: parsing, retrieval, generation
+src/ninelawrag/   # library code: parsing, retrieval, generation
 experiments/      # runnable experiment scripts (one per experiment)
 results/          # metrics and small outputs from experiment runs
 api/              # FastAPI service
