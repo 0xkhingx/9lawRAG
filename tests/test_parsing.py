@@ -284,4 +284,69 @@ def test_bfa_sections_and_schedule_parts():
 def test_bfa_cross_refs():
     assert len(bfa_section("9")[0]["cross_refs"]) == 21  # "the Schedule to this Act" -> every Part
     # "section 6" inside an amendment means the amended Act's section 6, not the BFA's
-    assert all(c["cross_refs"] == [] for c in bfa() if c["section"].startswith("sch"))
+    assert all(c["cross_refs"] == [] for c in bfa() if c["section"].startswith("sch") and c["section"] != "sch1-p1")
+    # Part I amends CAMA (in the corpus): each piece links the CAMA sections it amends
+    p1 = bfa_section("sch1-p1")
+    assert p1[0]["cross_refs"][0] == "cama-2020:s78" and "cama-2020:s868" in p1[-1]["cross_refs"]
+    assert sorted(r for c in p1 for r in c["cross_refs"]) == sorted({r for c in p1 for r in c["cross_refs"]})  # no repeats
+    assert len({r for c in p1 for r in c["cross_refs"]}) == 20
+
+
+# --- CAMA 2020 (gazette; lettered Parts, numbered Chapters, 15 schedules) ----------
+
+CAMA_PDF = ROOT / parsing.CAMA["source_file"]
+
+
+@lru_cache
+def cama():
+    return parsing.parse_gazette(parsing.CAMA)
+
+
+def cama_section(num):
+    return [c for c in cama() if c["section"] == num]
+
+
+@pytest.mark.skipif(not CAMA_PDF.exists(), reason="CAMA PDF not downloaded")
+def test_cama_sections_parts_chapters():
+    firsts = [c for c in cama() if c["piece"] is None or c["piece"].startswith("1/")]
+    assert [c["section"] for c in firsts if c["section"][0].isdigit()] == [str(i) for i in range(1, 871)]
+    assert all(c["section_title"] for c in firsts)
+    assert cama_section("642")[0]["text"].startswith("The provisions of sections 643 - 648")  # number at the margin
+    s18 = cama_section("18")[0]
+    assert (s18["part"], s18["chapter"], s18["chapter_title"]) == ("B", "1", "FORMATION OF COMPANY")
+    assert cama_section("1")[0]["chapter"] is None and cama_section("1")[0]["part"] == "A"  # Part A has no chapters
+    assert cama_section("87")[0]["chapter_title"].endswith("IN EXERCISE OF COMPANY’S POWERS")  # wrapped
+    assert cama_section("191")[0]["chapter_title"] == "DEBENTURES"  # next caps line is a cross-heading
+    assert cama_section("746")[0]["part"] == "C"
+    assert not any("ISSUE OF SHARES" in c["text"] for c in cama())  # cross-headings are not text
+
+
+@pytest.mark.skipif(not CAMA_PDF.exists(), reason="CAMA PDF not downloaded")
+def test_cama_titles():
+    assert cama_section("5")[0]["section_title"] == "Remuneration and allowances of members"  # s6 note 12.8pt below
+    assert cama_section("6")[0]["section_title"] == "Proceedings of the Board"
+    assert cama_section("380")[0]["section_title"] == "Form and content of group financial statements"  # "First / Schedule."
+
+
+@pytest.mark.skipif(not CAMA_PDF.exists(), reason="CAMA PDF not downloaded")
+def test_cama_schedules():
+    ids = {c["section"] for c in cama() if c["section"].startswith("sch")}
+    assert {f"sch{n}" for n in (5, 9, 10, 11, 12, 13, 14, 15)} <= ids and "sch1-p5" in ids and "sch8-p2" in ids
+    assert "sch1" not in ids and "sch8" not in ids  # parents whose text all sits under Parts
+    p1 = cama_section("sch1-p1")[0]
+    assert p1["chapter"] == "First Schedule" and p1["chapter_title"] == "FORM AND CONTENT OF COMPANY’S FINANCIAL STATEMENTS"
+    assert cama_section("sch6-p1")[0]["chapter_title"].endswith("AS SMALL COMPANIES")  # 7.7pt second line
+    assert cama_section("sch10")[0]["section_title"] == "Powers of Administrator"  # italic sentence-case title
+    assert cama_section("sch7-p1")[0]["section_title"] == "Seventh Schedule, Part I"  # bare "PART I"
+    assert "cama-2020:s475" in cama_section("sch10")[0]["cross_refs"]
+    assert not any("EXPLANATORY" in c["text"] or "I certify" in c["text"] for c in cama())
+
+
+@pytest.mark.skipif(not (BFA_PDF.exists() and CAMA_PDF.exists()), reason="BFA/CAMA PDF not downloaded")
+def test_amendment_backlinks():
+    chunks = [dict(c, cross_refs=list(c["cross_refs"])) for c in bfa() + cama()]
+    parsing._link_amendments(chunks)
+    s78 = [c for c in chunks if c["id"] == "cama-2020:s78"][0]
+    assert "bfa-2022:sch1-p1" in s78["cross_refs"]
+    p1_piece2 = [c for c in chunks if c["id"] == "bfa-2022:sch1-p1"][1]
+    assert p1_piece2["cross_refs"] == ["cama-2020:s181", "cama-2020:s207", "cama-2020:s222"]  # back-links don't cascade

@@ -6,7 +6,7 @@ Automated checks done: all 402 paragraphs verbatim on their cited pages (one, th
 
 Structure: the Act is 11 sections with no Parts. The Schedule (Consequential Amendments) is split into its 21 Parts, one per amended Act, as `bfa-2022:sch1-p<N>`; Part I (`sch1-p1`) amends CAMA 2020. "Amendment of section N" sub-headings stay in the text, since they name the amended section.
 
-Cross-references: none are recorded for Schedule Parts, because "section 6" or "this Act" inside an amendment means the amended Act. Links from `sch1-p1` into `cama-2020:s<N>` wait until CAMA is parsed.
+Cross-references: Schedule Parts get no in-Act references, because "section 6" or "this Act" inside an amendment means the amended Act. Part I (`sch1-p1`) instead links each "Amendment of section N" to `cama-2020:s<N>` (20 sections), and those CAMA sections link back.
 
 | ✓ | id | piece | title | part | PDF pages | starts | ends |
 |---|---|---|---|---|---|---|---|

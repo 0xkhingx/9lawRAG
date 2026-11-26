@@ -21,7 +21,8 @@ CONSTITUTION = {
     "source_file": "data/raw/constitution-1999.pdf",
 }
 
-ORDINALS = ["FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH"]
+ORDINALS = ["FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH", "EIGHTH", "NINTH", "TENTH",
+            "ELEVENTH", "TWELFTH", "THIRTEENTH", "FOURTEENTH", "FIFTEENTH"]  # CAMA has 15 schedules
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4}
 SECTION_HEAD = re.compile(r"^(\d+[A-Z]*)\.\s*(.*)$")
 SCHEDULE_HEAD = re.compile(rf"^({'|'.join(ORDINALS)}) SCHEDULE$")
@@ -33,7 +34,7 @@ CROSS_REF = re.compile(
 )
 SCHEDULE_REF = re.compile(
     r"(?:\bParts?\s+([IVX]+(?:\s*(?:,|and)\s*[IVX]+)*)\s*(?:,\s*)?(?:of\s+)?(?:the\s+)?(?:said\s+)?)?"
-    r"\b(First|Second|Third|Fourth|Fifth|Sixth|Seventh)\s+Schedule"
+    rf"\b({'|'.join(o.title() for o in ORDINALS)})\s+Schedule"
 )
 PARA_GAP = 20  # wrapped lines are 15pt apart, paragraphs 30pt
 
@@ -244,15 +245,16 @@ def parse_gazette(meta, pdf_path=None):
     paragraphs marked by first-line indent, one trailing SCHEDULE."""
     doc = fitz.open(pdf_path or ROOT / meta["source_file"])
     units, cur, notes, toc_lines = [], None, [], []
-    part = part_title = None
-    started = part_pending = sched_title_pending = False
+    part = part_title = chapter = chapter_title = None
+    started = part_pending = chapter_pending = sched_title_pending = False
 
     for line in _lines(doc):
         pno, text, font, size, x, y, last_font, _ = line
         if y < 145:
             continue  # running header ("A 723  2022 No. 37" / short title)
-        if part_pending and text.isupper() and cur is not None and cur["part"] and cur["suffix"].startswith("sch"):
-            pass  # wrapped schedule Part title printed small (BFA Part XII "AND PROMOTION ACT")
+        if ((part_pending or sched_title_pending) and text.isupper() and cur is not None
+                and cur["suffix"].startswith("sch")):
+            pass  # wrapped schedule (Part) title printed small (BFA Part XII, CAMA Sixth Schedule "AS SMALL COMPANIES")
         elif size < 10.5 and started or size < 9.5:
             notes.append((pno, y, text))  # margin note = section title (9pt, some 10pt); may precede the body in reading order
             continue
@@ -262,11 +264,15 @@ def parse_gazette(meta, pdf_path=None):
             continue
         if re.match(r"^I,? certify,? in accordance with", text):
             break  # Clerk's certificate, explanatory memorandum and assent table follow
-        if m := re.match(r"^PART ([IVX]+)\s*[—–-]?\s*(.*)$", text):
+        if m := re.match(r"^PART ([IVX]+|[A-H])\s*[—–:-]?\s*(.*)$", text):  # CAMA body Parts are lettered A-G
             part, part_title, part_pending = m.group(1), m.group(2), True
+            chapter = chapter_title = None
             if cur is not None and cur["suffix"].startswith("sch"):  # BFA: one schedule Part per amended Act
                 sch = cur["suffix"].split("-")[0]
+                sched_title = cur.get("sched_title", " ".join(cur["title_lines"]))  # carried to every Part
+                sched_title_pending = False
                 cur = {**cur, "suffix": f"{sch}-p{_roman(part)}", "section": f"{sch}-p{_roman(part)}", "part": part,
+                       "sched_title": sched_title,
                        "title_lines": [m.group(2)], "paras": [], "pages": [pno], "note_refs": []}
                 units.append(cur)
             continue
@@ -283,10 +289,27 @@ def parse_gazette(meta, pdf_path=None):
             sched_title_pending = True
             continue
         in_schedule = cur is not None and cur["suffix"].startswith("sch")
+        if not in_schedule and (m := re.match(r"^CHAPTER (\d+)\s*[—–-]\s*(.*)$", text)):
+            chapter, chapter_title = m.group(1), m.group(2).strip()
+            # a long or dangling title wraps ("...OF THE COMPANY IN" / "EXERCISE OF ..."); after a short one the next
+            # capitals line is a cross-heading ("CHAPTER 9—DEBENTURES" / "CREATION OF DEBENTURE ...")
+            chapter_pending = len(text) >= 45 or bool(re.search(r"(\bOF|\bIN|\bAND|[:,])$", text))
+            part_pending = False
+            continue
+        if chapter_pending and text.isupper():
+            chapter_title += " " + text
+            chapter_pending = False
+            continue
+        chapter_pending = False
+        if text == "SCHEDULES":
+            continue  # CAMA's heading over its fifteen schedules
         margin = 96 if pno % 2 else 163  # shortcut: body margin of these gazettes' facing pages; derive per page for other prints
         # a section starts with the next expected number on an indented line; bold is unreliable (Electoral s74, s150)
-        if not in_schedule and (m := GAZETTE_SECTION.match(text)) and x - margin >= 20 and _is_next(m.group(1), cur):
+        # and so is the indent (CAMA s642 sits at the margin), but the number must be the next one
+        if (not in_schedule and (m := GAZETTE_SECTION.match(text)) and (x - margin >= 20 or abs(x - margin) < 3)
+                and _is_next(m.group(1), cur)):
             cur = {"suffix": f"s{m.group(1)}", "section": m.group(1), "part": part, "part_title": part_title,
+                   "chapter": chapter, "chapter_title": chapter_title,
                    "title_lines": [], "paras": [m.group(2)], "pages": [pno], "note_refs": [], "start": (pno, y)}
             units.append(cur)
             part_pending = False
@@ -297,6 +320,8 @@ def parse_gazette(meta, pdf_path=None):
                 cur["title_lines"].append(text)
             continue
         part_pending = False
+        if not in_schedule and text.isupper() and len(text) > 3 and x - margin > 20:
+            continue  # centred cross-heading ("ISSUE OF SHARES"): a heading, not statute text
         if cur is None:
             continue
         if pno not in cur["pages"]:
@@ -305,8 +330,12 @@ def parse_gazette(meta, pdf_path=None):
             if re.match(r"^Sections?\s+\d", text) and not cur["paras"]:
                 cur["note_refs"].append(text)  # "Section 8(3)": the section this schedule hangs off
                 continue
-            if sched_title_pending and text.isupper() and not re.match(r"^(SECTION [A-Z]|FORM )", text):  # forms are content
+            if sched_title_pending and (
+                    text.isupper() and not re.match(r"^(SECTION [A-Z]|FORM (?:[A-Z]+\.\s*)?\d)", text)  # forms are content
+                    # CAMA Sch 8-15: italic sentence-case title right under the heading, wrapping 13-14pt down
+                    or "Italic" in font and (not cur["title_lines"] or y - cur.get("title_y", y) <= 15)):
                 cur["title_lines"].append(text)
+                cur["title_y"] = y
                 continue
             sched_title_pending = False
             if (font.endswith("F2") or "Italic" in font) and x - margin > 40:
@@ -328,19 +357,37 @@ def parse_gazette(meta, pdf_path=None):
         u["text"] = "\n".join(re.sub(r"\s+", " ", p).strip() for p in u["paras"])
         u["lines"], u["body"] = [], []
         if u["suffix"].startswith("sch"):
-            u.update(chapter=u["name"], chapter_title=None)
+            u.update(chapter=u["name"], chapter_title=u.get("sched_title") or None)
+            if not "".join(u["title_lines"]).strip():
+                u["title_lines"] = [f"{u['name']}, Part {u['part']}" if u["part"] else u["name"]]  # bare "PART I"
             title = " ".join(u["title_lines"])
-            u["heading"] = f"{meta['act']}, {u['name']}" + (f", Part {u['part']}" if u["part"] else "") + f": {title}"
+            u["heading"] = (f"{meta['act']}, {u['name']}" + (f" ({u['chapter_title']})" if u["chapter_title"] else "")
+                            + (f", Part {u['part']}" if u["part"] else "") + f": {title}")
         else:
-            u.update(chapter=None, chapter_title=None)
             u["heading"] = (f"{meta['act']}, " + (f"Part {u['part']} ({u['part_title']}), " if u["part"] else "")
+                            + (f"Chapter {u['chapter']} ({u['chapter_title']}), " if u["chapter"] else "")
                             + f"Section {u['section']}: {' '.join(u['title_lines'])}")
     chunks = _to_chunks(meta, units)
     if meta.get("schedule_amends_other_acts"):
+        amends = meta.get("amends", {})
         for c in chunks:  # "section 6" / "this Act" in amending text mean the amended Act, not this one
             if c["section"].startswith("sch"):
-                c["cross_refs"] = []
+                target = amends.get(c["section"])  # in-corpus Act this Part amends: link its "Amendment of section N"
+                c["cross_refs"] = sorted({f"{target}:s{n}" for n in re.findall(r"^Amendment of section (\d+[A-Z]*)$",
+                                                                                c["text"], re.M)}, key=_ref_key) if target else []
     return chunks
+
+
+def _link_amendments(chunks):
+    """Add the reverse of every cross-Act link: an amended CAMA section points back to the BFA Part amending it."""
+    by_id = {}
+    for c in chunks:
+        by_id.setdefault(c["id"], []).append(c)
+    # collect first: adding back-links while scanning would make them look like new cross-Act links
+    pairs = [(c["id"], ref) for c in chunks for ref in c["cross_refs"] if not ref.startswith(c["act_id"] + ":")]
+    for source, ref in pairs:
+        for target in by_id.get(ref, []):
+            target["cross_refs"] = sorted(set(target["cross_refs"]) | {source}, key=_ref_key)
 
 
 def _roman(s):
@@ -379,10 +426,15 @@ def _attach_margin_titles(units, notes):
     A note begins level with its section and wraps downward; notes with no section beside them
     ("Commencement.") are dropped.
     """
+    starts = [u for u in units if u.get("start")]
+    start_ys = {(u["start"][0], round(u["start"][1])) for u in starts}
     groups = []  # [page, top_y, last_y, text]
     for pno, y, text in sorted(notes):
-        # title lines are 10.8-13.8pt apart (BFA s6); a citation ("Act No. 4, 2014", "First / Schedule") is caught by CITATION_NOTE
-        if groups and groups[-1][0] == pno and y - groups[-1][2] <= 14 and not CITATION_NOTE.match(text):
+        # title lines are 10.8-13.8pt apart (BFA s6); a citation ("Act No. 4, 2014", "First / Schedule") is caught by
+        # CITATION_NOTE; a line level with a section start begins that section's title (CAMA s5/s6 notes are 12.8pt apart)
+        level_with_start = any(p == pno and abs(y - sy) <= 3 for p, sy in start_ys)
+        if (groups and groups[-1][0] == pno and y - groups[-1][2] <= 14 and not CITATION_NOTE.match(text)
+                and not level_with_start):
             g = groups[-1]
             if g[3].endswith("-"):  # "Commence-" + "ment." joins; "Vice-" + "Chairman" keeps its hyphen
                 g[3] = g[3] + text if text[:1].isupper() else g[3][:-1] + text
@@ -391,11 +443,10 @@ def _attach_margin_titles(units, notes):
             g[2] = y
         else:
             groups.append([pno, y, y, text])
-    starts = [u for u in units if u.get("start")]
     for pno, top, _, text in groups:
         level = [u for u in starts if u["start"][0] == pno and abs(top - u["start"][1]) <= 10]
         if level:  # a group lower down is a statute citation ("Act No. 4, 2014"), not a title
-            text = re.sub(rf"\s+({'|'.join(o.title() for o in ORDINALS)}) Schedule$", "", text)  # "... Second / Schedule"
+            text = re.sub(rf"\s+({'|'.join(o.title() for o in ORDINALS)}) Schedule\.?$", "", text)  # "... Second / Schedule"
             level[0]["title_lines"] = [text.rstrip(". ")]
 
 
@@ -746,7 +797,14 @@ BFA = {
     "act_id": "bfa-2022",
     "act": "Business Facilitation (Miscellaneous Provisions) Act 2022",
     "source_file": "data/raw/bfa-2022.pdf",
-    "schedule_amends_other_acts": True,  # Schedule Part I amends CAMA; shortcut: no links into cama-2020 until CAMA is parsed
+    "schedule_amends_other_acts": True,
+    "amends": {"sch1-p1": "cama-2020"},  # the other 20 amended Acts are outside the corpus
+}
+
+CAMA = {
+    "act_id": "cama-2020",
+    "act": "Companies and Allied Matters Act 2020",
+    "source_file": "data/raw/cama-2020.pdf",
 }
 
 PARSERS = {
@@ -755,11 +813,13 @@ PARSERS = {
     "electoral-act-2026": lambda: parse_gazette(ELECTORAL),
     "labour-act": lambda: parse_lfn(LABOUR),
     "bfa-2022": lambda: parse_gazette(BFA),
+    "cama-2020": lambda: parse_gazette(CAMA),
 }
 
 
 def main(out=ROOT / "data/processed/sections.jsonl"):
     chunks = [c for parse in PARSERS.values() for c in parse()]
+    _link_amendments(chunks)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         for c in chunks:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")
