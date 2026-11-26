@@ -251,3 +251,37 @@ def test_labour_schedule_and_refs():
     assert "labour-act:s90" in sch["cross_refs"]
     assert "labour-act:s65" not in sch["cross_refs"]  # "sections 65 and 70 respectively of the repealed Act"
     assert sch["text"].endswith("repealed by section 90 (1) of this Act.")
+
+
+# --- Business Facilitation Act 2022 (gazette; Schedule Parts amend other Acts) ------
+
+BFA_PDF = ROOT / parsing.BFA["source_file"]
+
+
+@lru_cache
+def bfa():
+    return parsing.parse_gazette(parsing.BFA)
+
+
+def bfa_section(num):
+    return [c for c in bfa() if c["section"] == num]
+
+
+@pytest.mark.skipif(not BFA_PDF.exists(), reason="BFA PDF not downloaded")
+def test_bfa_sections_and_schedule_parts():
+    firsts = [c for c in bfa() if c["piece"] is None or c["piece"].startswith("1/")]
+    assert [c["section"] for c in firsts] == [str(i) for i in range(1, 12)] + [f"sch1-p{i}" for i in range(1, 22)]
+    assert all(c["section_title"] for c in firsts)
+    p1 = bfa_section("sch1-p1")
+    assert p1[0]["section_title"] == "COMPANIES AND ALLIED MATTERS ACT" and p1[0]["part"] == "I"
+    assert "Section 78 of the Principal Act is amended in subsection (3)" in p1[0]["text"]
+    assert bfa_section("sch1-p12")[0]["section_title"].endswith("ACQUISITION AND PROMOTION ACT")  # small 2nd line
+    assert "Part None" not in bfa_section("7")[0]["text"]  # the Act has no Parts
+    assert not any("EXPLANATORY" in c["text"] or "I, certify" in c["text"] for c in bfa())
+
+
+@pytest.mark.skipif(not BFA_PDF.exists(), reason="BFA PDF not downloaded")
+def test_bfa_cross_refs():
+    assert len(bfa_section("9")[0]["cross_refs"]) == 21  # "the Schedule to this Act" -> every Part
+    # "section 6" inside an amendment means the amended Act's section 6, not the BFA's
+    assert all(c["cross_refs"] == [] for c in bfa() if c["section"].startswith("sch"))

@@ -251,7 +251,9 @@ def parse_gazette(meta, pdf_path=None):
         pno, text, font, size, x, y, last_font, _ = line
         if y < 145:
             continue  # running header ("A 723  2022 No. 37" / short title)
-        if size < 10.5 and started or size < 9.5:
+        if part_pending and text.isupper() and cur is not None and cur["part"] and cur["suffix"].startswith("sch"):
+            pass  # wrapped schedule Part title printed small (BFA Part XII "AND PROMOTION ACT")
+        elif size < 10.5 and started or size < 9.5:
             notes.append((pno, y, text))  # margin note = section title (9pt, some 10pt); may precede the body in reading order
             continue
         if not started:
@@ -262,6 +264,11 @@ def parse_gazette(meta, pdf_path=None):
             break  # Clerk's certificate, explanatory memorandum and assent table follow
         if m := re.match(r"^PART ([IVX]+)\s*[—–-]?\s*(.*)$", text):
             part, part_title, part_pending = m.group(1), m.group(2), True
+            if cur is not None and cur["suffix"].startswith("sch"):  # BFA: one schedule Part per amended Act
+                sch = cur["suffix"].split("-")[0]
+                cur = {**cur, "suffix": f"{sch}-p{_roman(part)}", "section": f"{sch}-p{_roman(part)}", "part": part,
+                       "title_lines": [m.group(2)], "paras": [], "pages": [pno], "note_refs": []}
+                units.append(cur)
             continue
         if m := re.fullmatch(rf"(?:({'|'.join(ORDINALS)}) )?SCHEDULE", text):
             n = ORDINALS.index(m.group(1)) + 1 if m.group(1) else 1
@@ -286,7 +293,10 @@ def parse_gazette(meta, pdf_path=None):
             continue
         if part_pending and text.isupper():
             part_title += " " + text  # wrapped part heading
+            if cur is not None and cur["part"] and cur["suffix"].startswith("sch"):
+                cur["title_lines"].append(text)
             continue
+        part_pending = False
         if cur is None:
             continue
         if pno not in cur["pages"]:
@@ -311,6 +321,7 @@ def parse_gazette(meta, pdf_path=None):
 
     _attach_margin_titles(units, notes)
     toc = _toc_titles(toc_lines)
+    units = [u for u in units if u["paras"]]  # a schedule whose text all sits under its Parts (BFA)
     for u in units:
         if not u["title_lines"] and u["section"] in toc:
             u["title_lines"] = [toc[u["section"]]]  # e.g. NDPA s39 has no margin note in the gazette
@@ -319,12 +330,22 @@ def parse_gazette(meta, pdf_path=None):
         if u["suffix"].startswith("sch"):
             u.update(chapter=u["name"], chapter_title=None)
             title = " ".join(u["title_lines"])
-            u["heading"] = f"{meta['act']}, {u['name']}: {title}"
+            u["heading"] = f"{meta['act']}, {u['name']}" + (f", Part {u['part']}" if u["part"] else "") + f": {title}"
         else:
             u.update(chapter=None, chapter_title=None)
-            u["heading"] = (f"{meta['act']}, Part {u['part']} ({u['part_title']}), "
-                            f"Section {u['section']}: {' '.join(u['title_lines'])}")
-    return _to_chunks(meta, units)
+            u["heading"] = (f"{meta['act']}, " + (f"Part {u['part']} ({u['part_title']}), " if u["part"] else "")
+                            + f"Section {u['section']}: {' '.join(u['title_lines'])}")
+    chunks = _to_chunks(meta, units)
+    if meta.get("schedule_amends_other_acts"):
+        for c in chunks:  # "section 6" / "this Act" in amending text mean the amended Act, not this one
+            if c["section"].startswith("sch"):
+                c["cross_refs"] = []
+    return chunks
+
+
+def _roman(s):
+    vals = {"I": 1, "V": 5, "X": 10, "L": 50}
+    return sum(-vals[a] if vals[a] < vals.get(b, 0) else vals[a] for a, b in zip(s, s[1:] + " "))
 
 
 def _is_next(num, cur):
@@ -360,8 +381,8 @@ def _attach_margin_titles(units, notes):
     """
     groups = []  # [page, top_y, last_y, text]
     for pno, y, text in sorted(notes):
-        # title lines are 10.8-12.3pt apart; a citation ("Act No. 4, 2014", "First / Schedule") starts 13.6pt+ lower
-        if groups and groups[-1][0] == pno and y - groups[-1][2] <= 13 and not CITATION_NOTE.match(text):
+        # title lines are 10.8-13.8pt apart (BFA s6); a citation ("Act No. 4, 2014", "First / Schedule") is caught by CITATION_NOTE
+        if groups and groups[-1][0] == pno and y - groups[-1][2] <= 14 and not CITATION_NOTE.match(text):
             g = groups[-1]
             if g[3].endswith("-"):  # "Commence-" + "ment." joins; "Vice-" + "Chairman" keeps its hyphen
                 g[3] = g[3] + text if text[:1].isupper() else g[3][:-1] + text
@@ -721,11 +742,19 @@ def _lfn_chunks(meta, units):
     return _to_chunks(meta, units)
 
 
+BFA = {
+    "act_id": "bfa-2022",
+    "act": "Business Facilitation (Miscellaneous Provisions) Act 2022",
+    "source_file": "data/raw/bfa-2022.pdf",
+    "schedule_amends_other_acts": True,  # Schedule Part I amends CAMA; shortcut: no links into cama-2020 until CAMA is parsed
+}
+
 PARSERS = {
     "constitution-1999": parse_constitution,
     "ndpa-2023": lambda: parse_gazette(NDPA),
     "electoral-act-2026": lambda: parse_gazette(ELECTORAL),
     "labour-act": lambda: parse_lfn(LABOUR),
+    "bfa-2022": lambda: parse_gazette(BFA),
 }
 
 
