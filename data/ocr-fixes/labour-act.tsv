@@ -1,0 +1,133 @@
+# OCR corrections for data/raw/labour-act.pdf (PLAC scan, OCR text layer).
+# wrong<TAB>right. Applied in order to each section's joined text; an all-letter `wrong` matches whole words only.
+# Every entry was checked against the page image (amounts and paragraph labels by rendered crop, 2026-11-26).
+# Naira is printed as the N-with-bars sign; written "N" to match the other acts' text layers.
+# Generic fixes live in parsing.py: "(I)"/"(!)" labels -> "(1)", "word~ word" line-break joins, trailing "~" -> "-".
+#
+# amounts
+#500	N500
+N!OO	N100
+NlOO	N100
+=Nl,SOO	N1,500
+NSOO	N500
+Nl,OOO	N1,000
+# paragraph labels
+(fJ	(f)
+ifJ	(f)
+(cl)	(d)
+(cfJ	(d)
+(cf)	(d)
+(dJ	(d)
+({)	(f)
+(/)	(j)
+(j}	(j)
+(tf)	(d)
+(j) his Nigerian	(f) his Nigerian
+(!)	(1)
+subsection(!)	subsection (1)
+section II of	section 11 of
+'?r	or
+# split and run-together words
+prem- Ises	premises
+on! y	only
+miscellan~us	miscellaneous
+recognisance'~)	recognisance")
+Sociallnsnrance	Social Insurance
+oflabonrrenders	of labour renders
+arecruiter's	a recruiter's
+ofthat	of that
+ofthis	of this
+oflaw	of law
+oflabour	of labour
+ofraw	of raw
+ofredundancy	of redundancy
+offunctions	of functions
+Ifthe	If the
+# letter confusions
+_remuneration	remuneration
+!bat	that
+!be	the
+!ban	than
+!bird	third
+Ibis	this
+tbis	this
+Tbis	This
+tbe	the
+Tbe	The
+witb	with
+botb	both
+otber	other
+sbaH	shall
+sball	shall
+shaH	shall
+aud	and
+au	an
+auy	any
+bas	has
+hy	by
+lf	If
+inay	may
+fme	fine
+noll	null
+begrm	begun
+thcit	that
+tenus	terms
+tenns	terms
+pennit	permit
+retlllTI	return
+recnrlter	recruiter
+recniiter	recruiter
+repattiated	repatriated
+auendance	attendance
+Subjection	Subsection
+heating	hearing
+Comntissioner	Commissioner
+comntit	commit
+crintinal	criminal
+exantine	examine
+ntight	might
+prentises	premises
+perntitted	permitted
+terntinate	terminate
+fantily	family
+imptisonment	imprisonment
+industtial	industrial
+wtitten	written
+empJoyer	employer
+generalJy	generally
+genera11y	generally
+gnilty	guilty
+labonr	labour
+jonrney	journey
+jonrneys	journeys
+dnring	during
+nndertaking	undertaking
+nnder	under
+nnmber	number
+pnrsuant	pursuant
+particnlar	particular
+montbly	monthly
+rigbts	rights
+Rigbt	Right
+whlch	which
+thiuk	think
+specitied	specified
+reconunendation	recommendation
+inunediately	immediately
+contrihutlon.-.	contributions
+accompauied	accompanied
+Undergronnd	Underground
+Regnlations	Regulations
+Jmisdiction	Jurisdiction
+# found on the second pass
+wells~ and	wells; and
+lfJ	(f)
+worker_	worker
+in� dustry	industry
+�party	party
+em~ player	employer
+se~ rlous	serious
+medi- cal	medical
+regula- tions	regulations
+(1)of	(1) of
+''	"

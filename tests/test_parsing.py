@@ -197,3 +197,57 @@ def test_electoral_schedules():
     assert "electoral-act-2026:s143" in electoral_section("sch1")[0]["cross_refs"]
     assert electoral_section("sch3")[0]["text"].split("\n")[1:3] == ["SECTION A", "FORM EC. 1"]
     assert not any("I certify" in c["text"] or "EXPLANATORY" in c["text"] for c in electoral())
+
+
+# --- Labour Act (LFN 2004 scan, OCR text layer) -----------------------------------
+
+LABOUR_PDF = ROOT / parsing.LABOUR["source_file"]
+
+
+@lru_cache
+def labour():
+    return parsing.parse_lfn(parsing.LABOUR)
+
+
+def labour_section(num):
+    return [c for c in labour() if c["section"] == num]
+
+
+@pytest.mark.skipif(not LABOUR_PDF.exists(), reason="Labour Act PDF not downloaded")
+def test_labour_sections_parts_and_end():
+    firsts = [c for c in labour() if c["piece"] is None or c["piece"].startswith("1/")]
+    assert [c["section"] for c in firsts] == [str(i) for i in range(1, 93)] + ["sch1"]  # "1 6.", "4 7 _", "87," OCR
+    assert all(c["section_title"] for c in firsts)
+    assert {c["part"] for c in firsts if c["section"] in ("49", "73")} == {"III"}  # "PART Ill"
+    assert labour_section("75")[0]["part"] == "IV"
+    assert not any("SUBSIDIARY" in c["text"] or "Regulation" in c["section_title"] and c["section"] == "sch1"
+                   for c in labour())  # Labour Regulations and Dock Labour Rules are not the Act
+
+
+@pytest.mark.skipif(not LABOUR_PDF.exists(), reason="Labour Act PDF not downloaded")
+def test_labour_text_layout():
+    s1 = labour_section("1")[0]["text"].split("\n")
+    # "(a)" label sits 0.5pt below its text in the OCR; wrapped "pay-/able" rejoined
+    assert s1[1] == "(a) the wages of a worker shall in all contracts be made payable in legal tender and not otherwise; and"
+    assert "\nProvided that, with the prior consent in writing" in labour_section("5")[0]["text"]
+    assert "[1989 No. 25.]" not in labour_section("5")[0]["text"] + labour_section("5")[-1]["text"]
+    assert "Protection of wages" not in (labour_section("1")[0]["text"])  # group heading is not text
+
+
+@pytest.mark.skipif(not LABOUR_PDF.exists(), reason="Labour Act PDF not downloaded")
+def test_labour_ocr_fixes():
+    text = "\n".join(c["text"] + " " + c["section_title"] for c in labour())
+    for junk in ["tbe ", "!b", "Ibis", "~", "�", "NSOO", "Nl,OOO", "(I)"]:
+        assert junk not in text, junk
+    assert "fine not exceeding N500 or to imprisonment" in labour_section("53")[0]["text"]  # printed "#500"
+    assert "(f) his Nigerian Social Insurance Trust Fund number" in labour_section("75")[0]["text"]
+    assert labour_section("56")[0]["section_title"] == "Underground work"
+
+
+@pytest.mark.skipif(not LABOUR_PDF.exists(), reason="Labour Act PDF not downloaded")
+def test_labour_schedule_and_refs():
+    sch = labour_section("sch1")[0]
+    assert sch["section_title"] == "Transitional and saving provisions"
+    assert "labour-act:s90" in sch["cross_refs"]
+    assert "labour-act:s65" not in sch["cross_refs"]  # "sections 65 and 70 respectively of the repealed Act"
+    assert sch["text"].endswith("repealed by section 90 (1) of this Act.")

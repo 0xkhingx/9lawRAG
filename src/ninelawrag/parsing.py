@@ -29,7 +29,7 @@ SUBPART = re.compile(r"^[A-Z]{1,2}\s*[-–—.]")
 SUBSECTION_START = re.compile(r"^(\((\d+[A-Z]*|[a-z]{1,2}|[ivx]+)\)|“)")  # (1), (a), (iv), or a “defined term”
 CROSS_REF = re.compile(
     r"\b[Ss]ections?\s+((?:\d+[A-Z]*(?:\s*\([0-9a-zA-Z]+\))*(?:\s*(?:,|and|or|to|-)\s*)?)+)"
-    r"(\s+of\s+the\s+\w[\w\s,()]*?(?:Act|Law|Decree|Code)\b)?"
+    r"(\s+(?:respectively\s+)?of\s+the\s+\w[\w\s,()]*?(?:Act|Law|Decree|Code)\b)?"
 )
 SCHEDULE_REF = re.compile(
     r"(?:\bParts?\s+([IVX]+(?:\s*(?:,|and)\s*[IVX]+)*)\s*(?:,\s*)?(?:of\s+)?(?:the\s+)?(?:said\s+)?)?"
@@ -584,10 +584,148 @@ ELECTORAL = {
     "source_file": "data/raw/electoral-act-2026.pdf",
 }
 
+LABOUR = {
+    "act_id": "labour-act",
+    "act": "Labour Act, Cap. L1, Laws of the Federation of Nigeria 2004",
+    "source_file": "data/raw/labour-act.pdf",
+}
+
+# OCR slips in section numbers: "1 6.", "4 7 _", "87," ; checked by _is_next, so loose is safe
+LFN_SECTION = re.compile(r"^(\d(?:\s?\d)*)\s*[._,]\s*(.*)$")
+# OCR reads the subsection label "(1)" as "(I)", "(!)" or "( 1)"
+OCR_LABEL = re.compile(r"^\(\s*(?:[I!l]|(\d+))\s*\)")
+
+
+def parse_lfn(meta, pdf_path=None):
+    """LFN 2004 revised-edition scan (PLAC OCR layer): "N. Title" at the body margin, subsections
+    indented, italic centred Part titles and group headings, one trailing SCHEDULE, then
+    subsidiary legislation (not parsed)."""
+    doc = fitz.open(pdf_path or ROOT / meta["source_file"])
+    units, cur = [], None
+    part = part_title = None
+    part_y = None  # y of the last Part-title line while the title may still wrap
+    started = False
+
+    for pno, page in enumerate(doc, start=1):
+        lines = [(round(l["bbox"][0], 1), l["bbox"][1], "".join(s["text"] for s in l["spans"]).strip(),
+                  l["spans"][0]["font"])
+                 for b in page.get_text("dict")["blocks"] for l in b.get("lines", [])]
+        lines = [l for l in lines if l[2] and 35 < l[1] < 630]  # running head "CAP. L1 / Labour Act", footer "L1-5 [Issue 1]"
+        if not lines:
+            continue
+        margin = min(x for x, *_ in lines)  # facing pages: left margin alternates (~60 / ~87)
+        rows = []  # OCR puts a "(a)" label 0.5pt below its text: merge lines on the same row
+        for l in sorted(lines, key=lambda l: (l[1], l[0])):
+            if rows and abs(l[1] - rows[-1][-1][1]) < 3:
+                rows[-1].append(l)
+            else:
+                rows.append([l])
+        rows = [sorted(r) for r in rows]
+        for row in rows:
+            x, y, _, font = row[0]
+            text = " ".join(l[2] for l in row)
+            if not started:
+                started = pno > 3 and text == "PART I"  # skips the arrangement of sections and long title
+                if started:
+                    part, part_y = "I", y
+                continue
+            if text.startswith("CHAPTER"):  # "CHAPTER L1 / LABOUR ACT / SUBSIDIARY LEGISLATION" follows the Act
+                return _lfn_chunks(meta, units)
+            if re.fullmatch(r"\[[^\]]*\]?", text):
+                if cur is not None and cur["suffix"] == "sch1" and not cur["paras"]:
+                    cur["note_refs"].append(text.strip("[]"))  # "[Section 90.]": the section the schedule hangs off
+                    part_y = y
+                continue  # LFN amendment note, e.g. "[1989 No. 25.]"
+            if m := re.fullmatch(r"PART ([IVXl]+)", text):  # OCR: "PART Ill"
+                part, part_title, part_y = m.group(1).replace("l", "I"), None, y
+                continue
+            if text == "SCHEDULE":
+                cur = {"suffix": "sch1", "section": "sch1", "part": None, "title_lines": [], "paras": [],
+                       "pages": [pno], "name": "Schedule", "note_refs": []}
+                units.append(cur)
+                part_y = y
+                continue
+            in_schedule = cur is not None and cur["suffix"] == "sch1"
+            if "Italic" in font and x - margin > 30:  # centred italic: Part title, group heading or schedule title
+                title = cur["title_lines"] if in_schedule else ([part_title] if part_title else [])
+                # first italic line under PART/SCHEDULE is its title; it wraps 11pt down, a group heading sits 20pt+ below
+                if part_y is not None and y - part_y < (15 if title else 30):
+                    if in_schedule:
+                        cur["title_lines"].append(text)
+                    else:
+                        part_title = f"{part_title} {text}" if part_title else text
+                    part_y = y
+                else:
+                    part_y = None  # group heading ("Protection of wages"): not part of the text
+                continue
+            part_y = None
+            m = LFN_SECTION.match(text)
+            if not in_schedule and m and x - margin < 6 and _is_next(m.group(1).replace(" ", ""), cur):
+                cur = {"suffix": f"s{m.group(1).replace(' ', '')}", "section": m.group(1).replace(" ", ""),
+                       "part": part, "part_title": part_title, "title_lines": [m.group(2)], "paras": [],
+                       "pages": [pno]}
+                units.append(cur)
+                continue
+            if cur is None:
+                continue
+            if pno not in cur["pages"]:
+                cur["pages"].append(pno)
+            text = re.sub(r"^\(\s+", "(", OCR_LABEL.sub(lambda m: f"({m.group(1) or 1})", text))
+            # a paragraph's first line is indented 14-26pt; wrapped lines sit at the margin, or ~42pt in under a "(a)"
+            if (10 <= x - margin <= 35 or SUBSECTION_START.match(text) or not cur["paras"]
+                    or (in_schedule and m)):
+                cur["paras"].append(text)
+            else:
+                cur["paras"][-1] = _append_ocr(cur["paras"][-1], text)
+    raise ValueError("no CHAPTER re-heading after the Act: end of the Act not found")
+
+
+def _append_ocr(prev, line):
+    # shortcut: a line-end hyphen before a lowercase letter is a typesetting break ("pay-" + "able");
+    # this would wrongly join a real compound split at the line end ("self-" + "employed"), fix per case in the spot-check
+    if prev.endswith("-") and line[:1].islower():
+        return prev[:-1] + line
+    return prev + " " + line
+
+
+def _ocr_fixes(act_id):
+    """Reviewed (wrong, right) pairs from data/ocr-fixes/<act_id>.tsv."""
+    path = ROOT / "data/ocr-fixes" / f"{act_id}.tsv"
+    rows = [l.split("\t") for l in path.read_text(encoding="utf-8").splitlines() if l and l != "#" and not l.startswith("# ")]
+    return [(re.compile(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])" if w.isalpha() else re.escape(w)), r)
+            for w, r in rows]
+
+
+def _fix_ocr(text, fixes):
+    text = re.sub(r"(\w)~ (\w)", r"\1\2", text)  # "con~ formity": "~" is OCR for a line-break hyphen
+    text = re.sub(r"~(?=\n|$)", "-", text)  # "any person~" before a list: the dash
+    text = re.sub(r"(\b(?:sub)?section(?:\s+\d+[A-Z]?)?\s+)\([Il!]\)", r"\1(1)", text)  # "subsection (I)", "section 55 (I)"
+    for pattern, right in fixes:
+        text = pattern.sub(lambda _: right, text)
+    return text
+
+
+def _lfn_chunks(meta, units):
+    fixes = _ocr_fixes(meta["act_id"])
+    for u in units:
+        u["text"] = _fix_ocr("\n".join(re.sub(r"\s+", " ", p).strip() for p in u["paras"]), fixes)
+        u.update(lines=[], body=[], note_refs=u.get("note_refs", []))
+        title = _fix_ocr(" ".join(u["title_lines"]), fixes).rstrip(". ")
+        u["title_lines"] = [title]
+        if u["suffix"] == "sch1":
+            u.update(chapter=u["name"], chapter_title=None)
+            u["heading"] = f"{meta['act']}, {u['name']}: {title}"
+        else:
+            u.update(chapter=None, chapter_title=None)
+            u["heading"] = f"{meta['act']}, Part {u['part']} ({u['part_title']}), Section {u['section']}: {title}"
+    return _to_chunks(meta, units)
+
+
 PARSERS = {
     "constitution-1999": parse_constitution,
     "ndpa-2023": lambda: parse_gazette(NDPA),
     "electoral-act-2026": lambda: parse_gazette(ELECTORAL),
+    "labour-act": lambda: parse_lfn(LABOUR),
 }
 
 
