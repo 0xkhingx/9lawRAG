@@ -12,14 +12,14 @@ Each phase has a "done when" line. Don't start the next phase until it's met.
 Corpus: the 1999 Constitution (as amended) plus 4–5 acts people actually ask about.
 Final list: Nigeria Data Protection Act 2023, Labour Act, Electoral Act 2026 (replaced the 2022 Act), CAMA 2020, Business Facilitation (Miscellaneous Provisions) Act 2022 (amends CAMA).
 
-- [ ] Download current amended versions; record source and version in `data/SOURCES.md`
-- [ ] Inspect each PDF's layout (headers, footers, marginal notes, columns)
-- [ ] Write the parser (PyMuPDF), starting with the Constitution
-- [ ] Split on section boundaries; capture chapter, part, section, title
-- [ ] Extract cross-references ("subject to section 45", etc.) into `cross_refs`
-- [ ] Split over-long sections at subsection boundaries, with headings prepended
-- [ ] Unit tests for the parser on known tricky sections
-- [ ] Hand spot-check ~30 random chunks against the PDFs
+- [x] Download current amended versions; record source and version in `data/SOURCES.md`
+- [x] Inspect each PDF's layout (headers, footers, marginal notes, columns)
+- [x] Write the parser (PyMuPDF), starting with the Constitution
+- [x] Split on section boundaries; capture chapter, part, section, title
+- [x] Extract cross-references ("subject to section 45", etc.) into `cross_refs`
+- [x] Split over-long sections at subsection boundaries, with headings prepended
+- [x] Unit tests for the parser on known tricky sections
+- [ ] Hand spot-check ~30 random chunks against the PDFs (automated pass done: `experiments/spotcheck_chunks.py`, seed 13 — text matches, no truncation/merging, metadata reviewed; one chapter-title wrap bug fixed. Visual check against the PDFs: `results/spotcheck_chunks/checklist.md`)
 
 **Done when:** `data/processed/sections.jsonl` covers every act, and the spot-check
 finds no merged, truncated or mislabelled sections.

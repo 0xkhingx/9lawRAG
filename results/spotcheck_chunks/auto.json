@@ -1,0 +1,721 @@
+{
+  "seed": 13,
+  "n": 30,
+  "rows": [
+    {
+      "id": "bfa-2022:sch1-p2",
+      "piece": null,
+      "source_pages": [
+        13,
+        14
+      ],
+      "n_words": 270,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9603,
+      "page_uncovered": [
+        "2022 no 5 a 107",
+        "part ii nigerian export promotion council act",
+        "a 108 2022 no 5 business facilitation miscellaneous provisions act 2022"
+      ]
+    },
+    {
+      "id": "bfa-2022:sch1-p3",
+      "piece": "2/2",
+      "source_pages": [
+        14,
+        15,
+        16
+      ],
+      "n_words": 230,
+      "coverage": 0.9913,
+      "missing": [
+        "consequential amendments"
+      ],
+      "page_coverage": 0.9535,
+      "page_uncovered": [
+        "108 2022 no 5 business facilitation miscellaneous provisions",
+        "2022",
+        "2022 no 5 a 109 business facilitation miscellaneous provisions act 2022",
+        "a 110 2022 no 5 business facilitation miscellaneous provisions act 2022",
+        "part iv export prohibition act",
+        "part v financial reporting council act"
+      ]
+    },
+    {
+      "id": "cama-2020:s319",
+      "piece": null,
+      "source_pages": [
+        186
+      ],
+      "n_words": 120,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9391,
+      "page_uncovered": [
+        "186 2020 no",
+        "companies",
+        "allied matters act 2020",
+        "319",
+        "320",
+        "particulars of directors to be registered register of directors residential addresses"
+      ]
+    },
+    {
+      "id": "cama-2020:s402",
+      "piece": null,
+      "source_pages": [
+        229
+      ],
+      "n_words": 88,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9777,
+      "page_uncovered": [
+        "2020 no 3 a 229",
+        "402",
+        "exemption from",
+        "requirement"
+      ]
+    },
+    {
+      "id": "cama-2020:s255",
+      "piece": null,
+      "source_pages": [
+        154
+      ],
+      "n_words": 197,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9731,
+      "page_uncovered": [
+        "a 154 2020 no 3",
+        "255",
+        "corporation representation at meetings of companies etc"
+      ]
+    },
+    {
+      "id": "cama-2020:s393",
+      "piece": null,
+      "source_pages": [
+        222
+      ],
+      "n_words": 55,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9276,
+      "page_uncovered": [
+        "222 2020 no 3 companies and allied",
+        "act 2020",
+        "392",
+        "modified financial statements 393",
+        "394",
+        "shareholders right",
+        "obtain copies",
+        "financial statements qualification",
+        "small",
+        "entitlement",
+        "deliver financial statements in modified form sixth schedule"
+      ]
+    },
+    {
+      "id": "cama-2020:s322",
+      "piece": null,
+      "source_pages": [
+        187
+      ],
+      "n_words": 23,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.8593,
+      "page_uncovered": [
+        "2020 no 3 a 187 companies and allied matters act 2020 321",
+        "particulars of directors to be registered and notified to the commission 322",
+        "restriction on use or disclosure of directors addresses 323",
+        "duty",
+        "notify the commission of changes power to make regulations on particulars of directors"
+      ]
+    },
+    {
+      "id": "cama-2020:s226",
+      "piece": null,
+      "source_pages": [
+        140
+      ],
+      "n_words": 135,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9527,
+      "page_uncovered": [
+        "a 140 2020 no 3 companies and allied matters act 2020 225",
+        "226",
+        "227",
+        "acquiring",
+        "register subsisting charges existing charges charges to secure fluctuating amounts"
+      ]
+    },
+    {
+      "id": "cama-2020:s129",
+      "piece": null,
+      "source_pages": [
+        92
+      ],
+      "n_words": 106,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9369,
+      "page_uncovered": [
+        "a 92 2020 no 3",
+        "128",
+        "129",
+        "increase of issued capital on increase of shares power for unlimited company to provide reserve share capital on re registration"
+      ]
+    },
+    {
+      "id": "cama-2020:sch6-p1",
+      "piece": "3/3",
+      "source_pages": [
+        501,
+        502
+      ],
+      "n_words": 197,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9666,
+      "page_uncovered": [
+        "2020 no 3 a 501",
+        "sections 393 396 1 397 6 a and 398 5",
+        "a 502 2020 no 3 companies and allied matters act 2020"
+      ]
+    },
+    {
+      "id": "cama-2020:s373",
+      "piece": null,
+      "source_pages": [
+        209
+      ],
+      "n_words": 64,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.97,
+      "page_uncovered": [
+        "2020 no 3 a 209",
+        "373",
+        "savings for legal practitioners and bankers"
+      ]
+    },
+    {
+      "id": "cama-2020:s523",
+      "piece": null,
+      "source_pages": [
+        280
+      ],
+      "n_words": 46,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9196,
+      "page_uncovered": [
+        "280 2020",
+        "companies and allied matters act 2020",
+        "523",
+        "524",
+        "replacement of administrator 525",
+        "discharge",
+        "administration order on cessation of administration",
+        "commission on cessation",
+        "administration resignation",
+        "administrator"
+      ]
+    },
+    {
+      "id": "cama-2020:s54",
+      "piece": null,
+      "source_pages": [
+        57
+      ],
+      "n_words": 104,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9272,
+      "page_uncovered": [
+        "2020 no 3 a 57",
+        "52",
+        "53",
+        "54",
+        "power to alter provisions in the memorandum in certain cases alteration of articles limitation of liability to contribute to share capital if memorandum etc altered"
+      ]
+    },
+    {
+      "id": "cama-2020:s757",
+      "piece": null,
+      "source_pages": [
+        385
+      ],
+      "n_words": 70,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9246,
+      "page_uncovered": [
+        "2020 no 3 a 385 companies and allied matters act 2020 755",
+        "756",
+        "757",
+        "registered office of limited liability partnership and change therein effect of registration name"
+      ]
+    },
+    {
+      "id": "cama-2020:s222",
+      "piece": "2/6",
+      "source_pages": [
+        135,
+        136,
+        137,
+        138
+      ],
+      "n_words": 350,
+      "coverage": 0.9857,
+      "missing": [
+        "b incorporation",
+        "incidental",
+        "chapter 9"
+      ],
+      "page_coverage": 0.9677,
+      "page_uncovered": [
+        "2020 no 3 a 135",
+        "220",
+        "221",
+        "entry in register of transfer notice of refusal to register registration of charges created by companies a 136 2020 no 3 companies and allied matters act 2020",
+        "2020 no 3 a 137 companies and allied matters act 2020",
+        "a 138 2020 no 3 companies and allied matters act 2020",
+        "223",
+        "register",
+        "charges"
+      ]
+    },
+    {
+      "id": "cama-2020:s27",
+      "piece": "1/2",
+      "source_pages": [
+        44,
+        45
+      ],
+      "n_words": 273,
+      "coverage": 0.9414,
+      "missing": [
+        "part b",
+        "companies",
+        "incidental matters chapter 1 formation of company section 27 requirements with respect",
+        "memorandum"
+      ],
+      "page_coverage": 0.9501,
+      "page_uncovered": [
+        "a 44 2020 no 3",
+        "association 27",
+        "requirements with respect to the memorandum of a company 2020 no 3 a 45 companies and allied matters act 2020",
+        "name of company 28",
+        "29",
+        "form",
+        "memorandum of association",
+        "as stated",
+        "memorandum",
+        "association"
+      ]
+    },
+    {
+      "id": "cama-2020:s486",
+      "piece": null,
+      "source_pages": [
+        265,
+        266
+      ],
+      "n_words": 268,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9372,
+      "page_uncovered": [
+        "2020 no",
+        "265 companies and allied matters act 2020",
+        "485",
+        "486",
+        "period within which to submit statement of affairs administrator s proposals a 266 2020 no 3 companies and allied matters act 2020",
+        "487",
+        "488",
+        "489",
+        "creditors",
+        "requirement",
+        "initial creditors meeting restrictions on summoning",
+        "initial creditors meeting"
+      ]
+    },
+    {
+      "id": "constitution-1999:s61",
+      "piece": null,
+      "source_pages": [
+        66
+      ],
+      "n_words": 43,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9113,
+      "page_uncovered": [
+        "60",
+        "constitution",
+        "federal republic",
+        "nigeria updated with",
+        "first second third fourth",
+        "fifth alterations",
+        "60 regulation of procedure",
+        "61 vacancy or participation of strangers not to invalidate proceedings",
+        "62 committees"
+      ]
+    },
+    {
+      "id": "constitution-1999:s35",
+      "piece": "2/3",
+      "source_pages": [
+        49,
+        50,
+        51
+      ],
+      "n_words": 259,
+      "coverage": 0.973,
+      "missing": [
+        "1999",
+        "amended chapter iv fundamental rights section"
+      ],
+      "page_coverage": 0.9495,
+      "page_uncovered": [
+        "43 the",
+        "updated with the first second third fourth and fifth alterations",
+        "44 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "45 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations"
+      ]
+    },
+    {
+      "id": "constitution-1999:sch3-p3",
+      "piece": "2/2",
+      "source_pages": [
+        259,
+        260,
+        261
+      ],
+      "n_words": 254,
+      "coverage": 0.9882,
+      "missing": [
+        "1999",
+        "amended",
+        "schedule"
+      ],
+      "page_coverage": 0.9268,
+      "page_uncovered": [
+        "253 the",
+        "updated",
+        "first second",
+        "fourth",
+        "fifth alterations",
+        "254 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "255 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations"
+      ]
+    },
+    {
+      "id": "constitution-1999:sch5-p1",
+      "piece": "7/7",
+      "source_pages": [
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271
+      ],
+      "n_words": 273,
+      "coverage": 0.9927,
+      "missing": [
+        "1999",
+        "amended"
+      ],
+      "page_coverage": 0.9325,
+      "page_uncovered": [
+        "258 the",
+        "updated with the first second third fourth and fifth alterations",
+        "sections 66 107 172 173 209 292 and 318",
+        "259 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "260 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "261 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "262 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "263 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "264 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "265 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "part ii public officers for the purposes of the code of conduct"
+      ]
+    },
+    {
+      "id": "constitution-1999:sch5-p1",
+      "piece": "5/7",
+      "source_pages": [
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271
+      ],
+      "n_words": 238,
+      "coverage": 0.9916,
+      "missing": [
+        "1999",
+        "amended"
+      ],
+      "page_coverage": 0.9325,
+      "page_uncovered": [
+        "258 the",
+        "updated with the first second third fourth and fifth alterations",
+        "sections 66 107 172 173 209 292 and 318",
+        "259 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "260 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "261 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "262 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "263 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "264 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "265 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations",
+        "part ii public officers for the purposes of the code of conduct"
+      ]
+    },
+    {
+      "id": "constitution-1999:s115",
+      "piece": null,
+      "source_pages": [
+        92
+      ],
+      "n_words": 52,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.7919,
+      "page_uncovered": [
+        "86 the constitution of the federal republic of nigeria updated with the first second third fourth and fifth alterations d elections to a house of assembly 112 state constituencies",
+        "113 size of state constituencies",
+        "114 periodical review of state constituencies",
+        "115 time when alteration of state constituencies takes effect",
+        "116 time of elections to houses of assembly",
+        "116 1",
+        "altered by constitution of",
+        "federal republic of nigeria 1999 first alteration act 2010"
+      ]
+    },
+    {
+      "id": "electoral-act-2026:s110",
+      "piece": "2/2",
+      "source_pages": [
+        49,
+        50
+      ],
+      "n_words": 295,
+      "coverage": 0.9864,
+      "missing": [
+        "part vi",
+        "section 110"
+      ],
+      "page_coverage": 0.9744,
+      "page_uncovered": [
+        "2026 no",
+        "a 49 electoral",
+        "2026",
+        "a 50 2026 no 1 electoral act 2026",
+        "111",
+        "chairman or vice chairman before oath",
+        "office"
+      ]
+    },
+    {
+      "id": "electoral-act-2026:sch1",
+      "piece": "22/39",
+      "source_pages": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113
+      ],
+      "n_words": 312,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9726,
+      "page_uncovered": [
+        "2026 no 1 a 75",
+        "schedules",
+        "section 143 1",
+        "a 76 2026 no 1 electoral act 2026",
+        "2026 no 1 a 77 electoral act 2026",
+        "a 78 2026 no 1",
+        "2026 no 1 a 79 electoral act 2026",
+        "a 80 2026 no 1 electoral act 2026",
+        "2026 no 1 a 81 electoral act 2026",
+        "82 2026 no 1 electoral act 2026 a",
+        "2026 no 1 a 83 electoral act 2026",
+        "a 84 2026 no 1 electoral act 2026",
+        "2026 no 1 a 85 electoral act 2026",
+        "a 86 2026 no 1 electoral act 2026",
+        "2026 no 1 a 87 electoral act 2026"
+      ]
+    },
+    {
+      "id": "electoral-act-2026:s107",
+      "piece": null,
+      "source_pages": [
+        48
+      ],
+      "n_words": 126,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9486,
+      "page_uncovered": [
+        "a 48 2026 no 1",
+        "107",
+        "108",
+        "109",
+        "date",
+        "area council elections",
+        "method",
+        "voting procedure",
+        "area council elections procedure"
+      ]
+    },
+    {
+      "id": "labour-act:s15",
+      "piece": null,
+      "source_pages": [
+        11
+      ],
+      "n_words": 59,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9404,
+      "page_uncovered": [
+        "labour act",
+        "cir cumstances",
+        "work ing",
+        "immedi ate",
+        "de tach",
+        "14 provision of transport",
+        "subsec tion i",
+        "15 periodicity of payment of wages",
+        "ll 11 issue 1"
+      ]
+    },
+    {
+      "id": "labour-act:s83",
+      "piece": "1/2",
+      "source_pages": [
+        47,
+        48
+      ],
+      "n_words": 346,
+      "coverage": 0.9653,
+      "missing": [
+        "cap l1 laws",
+        "federation",
+        "nigeria 2004",
+        "iv supplemental",
+        "criminal",
+        "complaint",
+        "has",
+        "immediately"
+      ],
+      "page_coverage": 0.9678,
+      "page_uncovered": [
+        "cap ll",
+        "oflabour",
+        "i",
+        "ntight",
+        "comntit",
+        "tf",
+        "condi tion",
+        "crintinal",
+        "com plaint",
+        "ll 47 issue 1 cap ll labour act",
+        "bas",
+        "inunediately",
+        "labonr",
+        "84 compensation and provision of food",
+        "issue l ll 48"
+      ]
+    },
+    {
+      "id": "ndpa-2023:s32",
+      "piece": null,
+      "source_pages": [
+        22
+      ],
+      "n_words": 117,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9566,
+      "page_uncovered": [
+        "738 2023 no 37 nigeria",
+        "protection",
+        "2023",
+        "32",
+        "33",
+        "no 26 2003",
+        "officers data protection compliance services"
+      ]
+    },
+    {
+      "id": "ndpa-2023:s43",
+      "piece": null,
+      "source_pages": [
+        28,
+        29
+      ],
+      "n_words": 250,
+      "coverage": 1.0,
+      "missing": [],
+      "page_coverage": 0.9468,
+      "page_uncovered": [
+        "744 2023 no 37 nigeria",
+        "act 2023",
+        "43",
+        "other bases for transfer of personal data outside nigeria 2022 no 37 a 745 nigeria data protection act 2023",
+        "part ix registration and fees 44",
+        "registration of data controllers and data processors of major importance"
+      ]
+    }
+  ]
+}
