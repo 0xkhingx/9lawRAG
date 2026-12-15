@@ -317,6 +317,7 @@ def test_cama_sections_parts_chapters():
     assert cama_section("1")[0]["chapter"] is None and cama_section("1")[0]["part"] == "A"  # Part A has no chapters
     assert cama_section("87")[0]["chapter_title"].endswith("IN EXERCISE OF COMPANY’S POWERS")  # wrapped
     assert cama_section("191")[0]["chapter_title"] == "DEBENTURES"  # next caps line is a cross-heading
+    assert cama_section("839")[0]["chapter_title"] == "SUSPENSION OF TRUSTEES, APPOINTMENT OF INTERIM MANAGERS, ETC."  # wrap in 8pt
     assert cama_section("746")[0]["part"] == "C"
     assert not any("ISSUE OF SHARES" in c["text"] for c in cama())  # cross-headings are not text
 

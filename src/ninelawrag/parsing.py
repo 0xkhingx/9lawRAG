@@ -255,6 +255,8 @@ def parse_gazette(meta, pdf_path=None):
         if ((part_pending or sched_title_pending) and text.isupper() and cur is not None
                 and cur["suffix"].startswith("sch")):
             pass  # wrapped schedule (Part) title printed small (BFA Part XII, CAMA Sixth Schedule "AS SMALL COMPANIES")
+        elif chapter_pending and text.isupper():
+            pass  # wrapped chapter title printed small (CAMA Part F Chapter 4 "OF INTERIM MANAGERS, ETC.")
         elif size < 10.5 and started or size < 9.5:
             notes.append((pno, y, text))  # margin note = section title (9pt, some 10pt); may precede the body in reading order
             continue
