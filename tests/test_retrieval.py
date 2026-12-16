@@ -33,3 +33,18 @@ def test_stopwords_stop_first_person_queries_matching_oaths():
     # on dev the oath schedules ranked top-5 on "my"/"me" alone; with stopwords that overlap counts for nothing
     assert "a:sch7" in [sid for sid, _ in BM25(docs).search(q)]
     assert [sid for sid, _ in BM25(docs, stopwords=STOPWORDS).search(q)] == ["a:s5"]
+
+
+def test_rrf_rewards_agreement_and_is_deterministic():
+    from ninelawrag.retrieval import rrf
+    # b is 2nd and 1st: beats a (1st and 3rd); ties broken by id
+    assert rrf([["a", "b", "c"], ["b", "c", "a"]], k=3) == ["b", "a", "c"]
+    assert rrf([["x"], ["y"]], k=2) == ["x", "y"]
+    assert rrf([["a", "b"], []], k=1) == ["a"]
+
+
+def test_model_prefixes():
+    from ninelawrag.retrieval import prefixes
+    assert prefixes("intfloat/e5-base-v2") == ("query: ", "passage: ")
+    assert prefixes("BAAI/bge-small-en-v1.5")[0].startswith("Represent this sentence")
+    assert prefixes("sentence-transformers/all-MiniLM-L6-v2") == ("", "")

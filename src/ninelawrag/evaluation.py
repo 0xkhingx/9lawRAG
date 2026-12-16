@@ -1,4 +1,5 @@
 """Retrieval metrics over the eval set. Unanswerable questions have no gold and are not scored here."""
+import csv
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -25,3 +26,33 @@ def aggregate(per_question):
         groups[r["type"]].append(r)
     keys = [k for k in per_question[0] if "@" in k]
     return {g: {"n": len(rs), **{k: round(sum(r[k] for r in rs) / len(rs), 4) for k in keys}} for g, rs in groups.items()}
+
+
+def evaluate(search, questions, k=5):
+    """search: question text -> ranked section ids (at least 10). Returns one row per answerable question."""
+    rows = []
+    for q in questions:
+        if q["gold"]:
+            ranked = search(q["question"])
+            rows.append({"id": q["id"], "type": q["type"], **score(q["gold"], ranked, k=k),
+                         "gold": " ".join(q["gold"]), "top": " ".join(ranked[:k])})
+    return rows
+
+
+def write_results(out_dir, split, config, rows, n_questions, **extra):
+    """results/<name>/metrics_<split>.json and per_question_<split>.csv; returns the aggregated metrics."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    metrics = aggregate(rows)
+    body = {"config": config, "n_unanswerable_skipped": n_questions - len(rows), **extra, "metrics": metrics}
+    (out_dir / f"metrics_{split}.json").write_text(json.dumps(body, indent=2), encoding="utf8")
+    with open(out_dir / f"per_question_{split}.csv", "w", newline="", encoding="utf8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    return metrics
+
+
+def print_metrics(metrics):
+    for group, m in metrics.items():
+        print(f"{group:<14}" + "  ".join(f"{k}={v}" for k, v in m.items()))

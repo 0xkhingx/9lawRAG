@@ -1,4 +1,5 @@
 """Retrievers over data/processed/sections.jsonl. Each ranks section ids (pieces merged by best score)."""
+import hashlib
 import json
 import math
 import re
@@ -54,3 +55,64 @@ class BM25:
             if s > best.get(self.ids[i], 0.0):
                 best[self.ids[i]] = s
         return sorted(best.items(), key=lambda x: -x[1])[:k]
+
+
+def device():
+    import torch
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
+# (query prefix, passage prefix) each model family was trained with
+PREFIXES = {"bge": ("Represent this sentence for searching relevant passages: ", ""), "e5": ("query: ", "passage: ")}
+
+
+def prefixes(model_name):
+    name = model_name.lower()
+    return next((v for k, v in PREFIXES.items() if k in name), ("", ""))
+
+
+class Dense:
+    """Bi-encoder retrieval. Chunk embeddings are cached as .npy (git-ignored; on Colab point cache_dir at Drive)."""
+
+    def __init__(self, chunks, model_name="BAAI/bge-small-en-v1.5", cache_dir=ROOT / "embeddings", batch_size=32):
+        import numpy as np
+        from sentence_transformers import SentenceTransformer
+
+        self.ids = [c["id"] for c in chunks]
+        self.device = device()
+        self.model = SentenceTransformer(model_name, device=self.device)
+        self.query_prefix, passage_prefix = prefixes(model_name)
+        texts = [passage_prefix + doc_text(c) for c in chunks]
+        lengths = [len(x) for x in self.model.tokenizer(texts)["input_ids"]]
+        self.n_truncated = sum(n > self.model.max_seq_length for n in lengths)
+        key = hashlib.sha256("\0".join(texts).encode()).hexdigest()[:12]  # new corpus or prefix -> new cache file
+        path = Path(cache_dir) / f"{model_name.replace('/', '__')}-{key}.npy"
+        if path.exists():
+            self.emb = np.load(path)
+        else:
+            self.emb = self.model.encode(texts, batch_size=batch_size, normalize_embeddings=True,
+                                         convert_to_numpy=True, show_progress_bar=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            np.save(path, self.emb)
+
+    def search(self, query, k=10):
+        """Top-k (section_id, cosine), best piece per section."""
+        q = self.model.encode([self.query_prefix + query], normalize_embeddings=True, convert_to_numpy=True)[0]
+        best = {}
+        for sid, s in zip(self.ids, (self.emb @ q).tolist()):
+            if s > best.get(sid, -2.0):
+                best[sid] = s
+        return sorted(best.items(), key=lambda x: -x[1])[:k]
+
+
+def rrf(rankings, k=10, c=60):
+    """Reciprocal rank fusion of ranked id lists (Cormack et al. 2009): score = sum 1/(c + rank)."""
+    fused = Counter()
+    for ranking in rankings:
+        for rank, sid in enumerate(ranking, 1):
+            fused[sid] += 1 / (c + rank)
+    return [sid for sid, _ in sorted(fused.items(), key=lambda x: (-x[1], x[0]))[:k]]
