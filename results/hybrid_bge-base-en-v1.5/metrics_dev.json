@@ -1,0 +1,60 @@
+{
+  "config": {
+    "questions": "eval/questions.jsonl",
+    "split": "dev",
+    "final": false,
+    "model": "BAAI/bge-base-en-v1.5",
+    "hybrid": true,
+    "rrf_c": 60,
+    "depth": 100,
+    "k": 5,
+    "batch_size": 32,
+    "cache_dir": "/content/drive/MyDrive/9lawrag/embeddings",
+    "smoke": 0,
+    "name": null,
+    "seed": 0
+  },
+  "n_unanswerable_skipped": 7,
+  "device": "cuda",
+  "n_chunks": 1977,
+  "n_truncated_chunks": 17,
+  "max_seq_length": 512,
+  "embed_seconds": 12.2,
+  "metrics": {
+    "overall": {
+      "n": 36,
+      "hit@5": 0.9444,
+      "all@5": 0.8611,
+      "recall@5": 0.9028,
+      "mrr@10": 0.8079
+    },
+    "direct": {
+      "n": 11,
+      "hit@5": 1.0,
+      "all@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@10": 0.9091
+    },
+    "plain": {
+      "n": 11,
+      "hit@5": 0.9091,
+      "all@5": 0.9091,
+      "recall@5": 0.9091,
+      "mrr@10": 0.6818
+    },
+    "pidgin": {
+      "n": 7,
+      "hit@5": 0.8571,
+      "all@5": 0.8571,
+      "recall@5": 0.8571,
+      "mrr@10": 0.6548
+    },
+    "multi_section": {
+      "n": 7,
+      "hit@5": 1.0,
+      "all@5": 0.5714,
+      "recall@5": 0.7857,
+      "mrr@10": 1.0
+    }
+  }
+}
