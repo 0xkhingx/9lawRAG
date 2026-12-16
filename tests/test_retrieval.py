@@ -30,5 +30,6 @@ def test_stopwords_stop_first_person_queries_matching_oaths():
     docs = [chunk("a:sch7", "I do solemnly swear that I will bear true allegiance and my duty to me"),
             chunk("a:s5", "no deduction shall be made from the wages of a worker")]
     q = "can my boss take a deduction from my wages because of me"
-    assert BM25(docs).search(q)[0][0] == "a:sch7"  # the failure seen on dev
-    assert BM25(docs, stopwords=STOPWORDS).search(q)[0][0] == "a:s5"
+    # on dev the oath schedules ranked top-5 on "my"/"me" alone; with stopwords that overlap counts for nothing
+    assert "a:sch7" in [sid for sid, _ in BM25(docs).search(q)]
+    assert [sid for sid, _ in BM25(docs, stopwords=STOPWORDS).search(q)] == ["a:s5"]
