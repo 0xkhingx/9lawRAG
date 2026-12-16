@@ -1,0 +1,34 @@
+from ninelawrag.evaluation import aggregate, score
+from ninelawrag.retrieval import BM25
+
+
+def chunk(cid, text, piece=None, title="t"):
+    return {"id": cid, "text": text, "piece": piece, "section_title": title}
+
+
+def test_bm25_ranks_matching_section_and_merges_pieces():
+    docs = [chunk("a:s1", "right to personal liberty arrest court"),
+            chunk("a:s2", "head\nwages paid in legal tender", piece="1/2"),
+            chunk("a:s2", "head\nno deduction from wages beyond one third", piece="2/2"),
+            chunk("a:s3", "the senate and house of representatives")]
+    ranked = BM25(docs).search("deduction from my wages", k=3)
+    assert ranked[0][0] == "a:s2"
+    assert [sid for sid, _ in ranked].count("a:s2") == 1  # pieces merged
+    assert BM25(docs).search("zzz unknown words") == []
+
+
+def test_score_and_aggregate():
+    s = score(["x", "y"], ["a", "x", "b", "c", "d", "y"], k=5)
+    assert s == {"hit@5": 1.0, "all@5": 0.0, "recall@5": 0.5, "mrr@10": 0.5}
+    assert score(["z"], ["a", "b"], k=5)["mrr@10"] == 0.0
+    agg = aggregate([{"type": "plain", **s}, {"type": "direct", **score(["a"], ["a"], k=5)}])
+    assert agg["overall"]["n"] == 2 and agg["overall"]["hit@5"] == 1.0 and agg["plain"]["recall@5"] == 0.5
+
+
+def test_stopwords_stop_first_person_queries_matching_oaths():
+    from ninelawrag.retrieval import STOPWORDS
+    docs = [chunk("a:sch7", "I do solemnly swear that I will bear true allegiance and my duty to me"),
+            chunk("a:s5", "no deduction shall be made from the wages of a worker")]
+    q = "can my boss take a deduction from my wages because of me"
+    assert BM25(docs).search(q)[0][0] == "a:sch7"  # the failure seen on dev
+    assert BM25(docs, stopwords=STOPWORDS).search(q)[0][0] == "a:s5"
