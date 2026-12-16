@@ -116,3 +116,46 @@ def rrf(rankings, k=10, c=60):
         for rank, sid in enumerate(ranking, 1):
             fused[sid] += 1 / (c + rank)
     return [sid for sid, _ in sorted(fused.items(), key=lambda x: (-x[1], x[0]))[:k]]
+
+
+def cross_ref_map(chunks):
+    """section id -> its cross_refs (union over pieces). Refs into other acts come first: for a CAMA section
+    that is the BFA amendment, which changes what the section says; then same-act refs in cited order."""
+    refs = {}
+    for c in chunks:
+        seen = refs.setdefault(c["id"], [])
+        seen += [r for r in c["cross_refs"] if r not in seen and r != c["id"]]
+    act = lambda sid: sid.split(":")[0]
+    return {sid: sorted(rs, key=lambda r: act(r) == act(sid)) for sid, rs in refs.items()}
+
+
+def expand(top, refs, per_section=2):
+    """top ids followed by up to per_section cross-referenced sections of each (in rank order, no repeats).
+
+    shortcut: takes the first refs in cross_ref_map order, not by relevance to the query; rank them by
+    query similarity if the added sections turn out too noisy."""
+    out = list(top)
+    for sid in top:
+        out += [r for r in refs.get(sid, []) if r not in out][:per_section]
+    return out
+
+
+class Reranker:
+    """Cross-encoder over (query, chunk text); a section scores as its best piece."""
+
+    def __init__(self, chunks, model_name="BAAI/bge-reranker-base", batch_size=32):
+        from sentence_transformers import CrossEncoder
+
+        self.model = CrossEncoder(model_name, device=device())
+        self.batch_size = batch_size
+        self.pieces = {}
+        for c in chunks:
+            self.pieces.setdefault(c["id"], []).append(doc_text(c))
+
+    def rerank(self, query, section_ids):
+        pairs = [(sid, t) for sid in section_ids for t in self.pieces[sid]]
+        scores = self.model.predict([(query, t) for _, t in pairs], batch_size=self.batch_size, show_progress_bar=False)
+        best = {}
+        for (sid, _), s in zip(pairs, scores.tolist()):
+            best[sid] = max(s, best.get(sid, float("-inf")))
+        return sorted(section_ids, key=lambda sid: -best[sid])

@@ -28,14 +28,25 @@ def aggregate(per_question):
     return {g: {"n": len(rs), **{k: round(sum(r[k] for r in rs) / len(rs), 4) for k in keys}} for g, rs in groups.items()}
 
 
-def evaluate(search, questions, k=5):
-    """search: question text -> ranked section ids (at least 10). Returns one row per answerable question."""
+def context_score(gold, context, k=5):
+    """Metrics over the context handed to the generator (top k plus any expansion), and its size."""
+    g, c = set(gold), set(context)
+    return {f"ctx_hit@{k}": float(bool(g & c)), f"ctx_all@{k}": float(g <= c),
+            f"ctx_recall@{k}": len(g & c) / len(g), f"ctx_size@{k}": float(len(c))}
+
+
+def evaluate(search, questions, k=5, context=None):
+    """search: question text -> ranked section ids (at least 10).
+    context (optional): top-k ids -> context ids (e.g. cross-reference expansion), scored separately."""
     rows = []
     for q in questions:
         if q["gold"]:
             ranked = search(q["question"])
-            rows.append({"id": q["id"], "type": q["type"], **score(q["gold"], ranked, k=k),
-                         "gold": " ".join(q["gold"]), "top": " ".join(ranked[:k])})
+            row = {"id": q["id"], "type": q["type"], **score(q["gold"], ranked, k=k)}
+            if context:
+                ctx = context(ranked[:k])
+                row.update(context_score(q["gold"], ctx, k=k), added=" ".join(ctx[k:]))
+            rows.append({**row, "gold": " ".join(q["gold"]), "top": " ".join(ranked[:k])})
     return rows
 
 

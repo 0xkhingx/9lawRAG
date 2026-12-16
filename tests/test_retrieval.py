@@ -48,3 +48,23 @@ def test_model_prefixes():
     assert prefixes("intfloat/e5-base-v2") == ("query: ", "passage: ")
     assert prefixes("BAAI/bge-small-en-v1.5")[0].startswith("Represent this sentence")
     assert prefixes("sentence-transformers/all-MiniLM-L6-v2") == ("", "")
+
+
+def test_cross_ref_map_puts_amending_act_first_and_expand_caps():
+    from ninelawrag.retrieval import cross_ref_map, expand
+    chunks = [{"id": "cama:s283", "cross_refs": ["cama:s279", "cama:s283", "bfa:sch1-p1"]},
+              {"id": "cama:s283", "cross_refs": ["cama:s288"]},
+              {"id": "cama:s1", "cross_refs": ["cama:s283"]}]
+    refs = cross_ref_map(chunks)
+    assert refs["cama:s283"] == ["bfa:sch1-p1", "cama:s279", "cama:s288"]  # other act first, no self-ref
+    assert expand(["cama:s283", "cama:s1"], refs, per_section=1) == ["cama:s283", "cama:s1", "bfa:sch1-p1"]
+    # s1's only ref is already in the context, so nothing more is added
+
+
+def test_context_score_counts_expanded_gold():
+    from ninelawrag.evaluation import context_score, evaluate
+    m = context_score(["a", "b"], ["a", "x", "b"], k=2)
+    assert m == {"ctx_hit@2": 1.0, "ctx_all@2": 1.0, "ctx_recall@2": 1.0, "ctx_size@2": 3.0}
+    rows = evaluate(lambda q: ["a", "x", "y"], [{"id": "q1", "type": "multi_section", "question": "?", "gold": ["a", "b"]}],
+                    k=2, context=lambda top: top + ["b"])
+    assert rows[0]["all@2"] == 0.0 and rows[0]["ctx_all@2"] == 1.0 and rows[0]["added"] == "b"

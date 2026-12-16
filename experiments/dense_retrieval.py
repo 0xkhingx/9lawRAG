@@ -1,7 +1,9 @@
-"""Dense (bi-encoder) retrieval, alone or fused with BM25 by reciprocal rank fusion (Phase 3).
+"""Dense (bi-encoder) retrieval, alone or fused with BM25 by reciprocal rank fusion, optionally followed by a
+cross-encoder reranker and cross-reference expansion (Phase 3).
 
     python experiments/dense_retrieval.py --model BAAI/bge-small-en-v1.5 --name dense_bge_small
     python experiments/dense_retrieval.py --model BAAI/bge-small-en-v1.5 --hybrid --name hybrid_bge_small
+    python experiments/dense_retrieval.py --model BAAI/bge-base-en-v1.5 --hybrid --rerank BAAI/bge-reranker-base --expand 2
     python experiments/dense_retrieval.py --smoke 200            # quick local check: tiny corpus, writes nothing
 
 Full-corpus embedding runs on Colab (see docs/colab.md); embeddings are cached in --cache-dir, never in git.
@@ -18,8 +20,9 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from ninelawrag.evaluation import evaluate, load_questions, print_metrics, write_results  # noqa: E402
-from ninelawrag.retrieval import BM25, STOPWORDS, Dense, load_chunks, rrf  # noqa: E402
+from ninelawrag.evaluation import aggregate, evaluate, load_questions, print_metrics, write_results  # noqa: E402
+from ninelawrag.retrieval import (BM25, STOPWORDS, Dense, Reranker, cross_ref_map, expand,  # noqa: E402
+                                  load_chunks, rrf)
 
 
 def main():
@@ -31,6 +34,9 @@ def main():
     ap.add_argument("--hybrid", action="store_true", help="fuse with BM25 (stopwords) by RRF")
     ap.add_argument("--rrf-c", type=int, default=60)
     ap.add_argument("--depth", type=int, default=100, help="candidates taken from each retriever before fusion")
+    ap.add_argument("--rerank", default=None, help="cross-encoder model, e.g. BAAI/bge-reranker-base")
+    ap.add_argument("--rerank-depth", type=int, default=30, help="top candidates the cross-encoder rescores")
+    ap.add_argument("--expand", type=int, default=0, help="add up to N cross-referenced sections per top-k section")
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--cache-dir", default=str(ROOT / "embeddings"))
@@ -59,21 +65,35 @@ def main():
 
         def search(q):
             return rrf([[s for s, _ in dense.search(q, args.depth)], [s for s, _ in bm25.search(q, args.depth)]],
-                       k=max(10, args.k), c=args.rrf_c)
+                       k=max(10, args.k, args.rerank_depth), c=args.rrf_c)
     else:
         def search(q):
-            return [s for s, _ in dense.search(q, max(10, args.k))]
+            return [s for s, _ in dense.search(q, max(args.depth, args.rerank_depth))]
+    if args.rerank:
+        reranker = Reranker(chunks, args.rerank, batch_size=args.batch_size)
+        first_stage = search
 
-    rows = evaluate(search, qs, k=args.k)
+        def search(q):
+            cands = first_stage(q)
+            return reranker.rerank(q, cands[:args.rerank_depth]) + cands[args.rerank_depth:]
+    context = None
+    if args.expand:
+        refs = cross_ref_map(chunks)
+
+        def context(top):
+            return expand(top, refs, per_section=args.expand)
+
+    rows = evaluate(search, qs, k=args.k, context=context)
     info = {"device": dense.device, "n_chunks": len(chunks), "n_truncated_chunks": dense.n_truncated,
             "max_seq_length": dense.model.max_seq_length, "embed_seconds": embed_seconds}
     print(info)
     if args.smoke:
         print("smoke run (tiny corpus, numbers not comparable): nothing written")
-        from ninelawrag.evaluation import aggregate
         print_metrics(aggregate(rows))
         return
-    name = args.name or ("hybrid_" if args.hybrid else "dense_") + args.model.split("/")[-1]
+    name = args.name or (("hybrid_" if args.hybrid else "dense_") + args.model.split("/")[-1]
+                         + (f"+rerank_{args.rerank.split('/')[-1]}" if args.rerank else "")
+                         + (f"+expand{args.expand}" if args.expand else ""))
     print_metrics(write_results(ROOT / "results" / name, args.split, vars(args), rows, len(qs), **info))
 
 
