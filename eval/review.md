@@ -2,7 +2,7 @@
 
 Tick a row only after checking it by hand. Then: `python eval/review.py promote`.
 
-- [ ] **q001** · direct · test · What is the minimum age to contest for President of Nigeria?
+- [x] **q001** · direct · test · What is the minimum age to contest for President of Nigeria?
   - notes: s131(1)(b): 35 years
   <details><summary>constitution-1999:s131 — Qualification for election as President (pp. [102])</summary>
 
@@ -15,7 +15,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q002** · direct · dev · What is the minimum age for election to the Senate?
+- [x] **q002** · direct · dev · What is the minimum age for election to the Senate?
   - notes: s65(1)(a): 35
   <details><summary>constitution-1999:s65 — Qualifications for election (pp. [68])</summary>
 
@@ -29,7 +29,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q003** · direct · dev · What age must a person attain to be elected to the House of Representatives?
+- [x] **q003** · direct · dev · What age must a person attain to be elected to the House of Representatives?
   - notes: s65(1)(b): 25
   <details><summary>constitution-1999:s65 — Qualifications for election (pp. [68])</summary>
 
@@ -43,7 +43,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q004** · direct · dev · What is the minimum age to be elected Governor of a State?
+- [x] **q004** · direct · dev · What is the minimum age to be elected Governor of a State?
   - notes: s177(b): 35
   <details><summary>constitution-1999:s177 — Qualification for election as Governor (pp. [128])</summary>
 
@@ -56,7 +56,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q005** · direct · test · How long is the President's term of office?
+- [x] **q005** · direct · test · How long is the President's term of office?
   - notes: s135(2): four years
   <details><summary>constitution-1999:s135 — Tenure of office of President (pp. [105])</summary>
 
@@ -75,7 +75,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q006** · direct · test · Within what time must an arrested person be brought before a court under the Constitution?
+- [x] **q006** · direct · test · Within what time must an arrested person be brought before a court under the Constitution?
   - notes: s35(4)-(5): one day if a court within 40 km, else two days
   <details><summary>constitution-1999:s35 — Right to personal liberty (pp. [49, 50, 51])</summary>
 
@@ -104,7 +104,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q007** · direct · test · What majority of the National Assembly is required to pass a motion that allegations of gross misconduct against the President be investigated?
+- [x] **q007** · direct · test · What majority of the National Assembly is required to pass a motion that allegations of gross misconduct against the President be investigated?
   - notes: s143(4): two-thirds of all members of each House
   <details><summary>constitution-1999:s143 — Removal of President from office (pp. [109, 110, 111])</summary>
 
@@ -129,7 +129,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q008** · direct · test · How many persons sit on the panel the Chief Justice appoints to investigate allegations against the President?
+- [x] **q008** · direct · test · How many persons sit on the panel the Chief Justice appoints to investigate allegations against the President?
   - notes: s143(5): seven
   <details><summary>constitution-1999:s143 — Removal of President from office (pp. [109, 110, 111])</summary>
 
@@ -154,7 +154,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q009** · direct · test · May the Government of the Federation or of a State adopt a state religion?
+- [x] **q009** · direct · test · May the Government of the Federation or of a State adopt a state religion?
   - notes: s10
   <details><summary>constitution-1999:s10 — Prohibition of State Religion (pp. [34])</summary>
 
@@ -163,7 +163,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q010** · direct · dev · At what age must a judicial officer of a superior court of record leave office?
+- [x] **q010** · direct · dev · At what age must a judicial officer of a superior court of record leave office?
   - notes: s291(1): may retire at 65, ceases at 70
   <details><summary>constitution-1999:s291 — Tenure of office and pension rights of judicial officers (pp. [196, 197])</summary>
 
@@ -178,7 +178,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q011** · direct · test · Which court has original jurisdiction over applications to enforce fundamental rights?
+- [x] **q011** · direct · test · Which court has original jurisdiction over applications to enforce fundamental rights?
   - notes: s46(1)-(2): High Court of the State
   <details><summary>constitution-1999:s46 — Special jurisdiction of High Court and legal aid (pp. [59, 60])</summary>
 
@@ -194,7 +194,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q012** · direct · dev · How many States and local government areas does the Constitution create?
+- [x] **q012** · direct · dev · How many States and local government areas does the Constitution create?
   - notes: s3(1) 36 States; s3(6) 768 LGAs + 6 area councils
   <details><summary>constitution-1999:s3 — States of the Federation and the Federal Capital Territory, Abuja (pp. [24, 25])</summary>
 
@@ -208,7 +208,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q013** · direct · dev · Who is a citizen of Nigeria by birth?
+- [x] **q013** · direct · dev · Who is a citizen of Nigeria by birth?
   - notes: s25(1)
   <details><summary>constitution-1999:s25 — Citizenship by birth (pp. [43])</summary>
 
@@ -221,7 +221,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q014** · direct · test · Which office holders are immune from civil and criminal proceedings during their period of office?
+- [x] **q014** · direct · test · Which office holders are immune from civil and criminal proceedings during their period of office?
   - notes: s308(1),(3): President, VP, Governor, Deputy Governor
   <details><summary>constitution-1999:s308 — Restrictions on legal proceedings (pp. [206])</summary>
 
@@ -235,7 +235,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q015** · direct · test · How long does a proclamation of a state of emergency remain in force unless extended?
+- [x] **q015** · direct · test · How long does a proclamation of a state of emergency remain in force unless extended?
   - notes: s305(6)(c): six months
   <details><summary>constitution-1999:s305 — Procedure for proclamation of state of emergency (pp. [203, 204, 205])</summary>
 
@@ -261,7 +261,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q016** · direct · test · What are the qualifications for registration as a voter under the Electoral Act 2026?
+- [x] **q016** · direct · test · What are the qualifications for registration as a voter under the Electoral Act 2026?
   - notes: s12(1): citizen; 18; ordinarily resident, works in and originates from the area; presents himself; no legal incapacity
   <details><summary>electoral-act-2026:s12 — Qualification for registration (pp. [13, 14])</summary>
 
@@ -277,7 +277,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q017** · direct · test · What is the maximum election expense for a presidential candidate under the Electoral Act 2026?
+- [x] **q017** · direct · test · What is the maximum election expense for a presidential candidate under the Electoral Act 2026?
   - notes: s92(2): N10,000,000,000
   <details><summary>electoral-act-2026:s92 — Limitation on election expenses (pp. [40, 41])</summary>
 
@@ -296,7 +296,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q018** · direct · dev · What happens where the votes cast at a polling unit exceed the number of accredited voters?
+- [x] **q018** · direct · dev · What happens where the votes cast at a polling unit exceed the number of accredited voters?
   - notes: s51(2): result cancelled
   <details><summary>electoral-act-2026:s51 — Over voting (pp. [26])</summary>
 
@@ -308,7 +308,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q019** · direct · dev · How many days before an election must INEC publish the notice of election?
+- [x] **q019** · direct · dev · How many days before an election must INEC publish the notice of election?
   - notes: s28(1): not later than 300 days
   <details><summary>electoral-act-2026:s28 — Notice of election (pp. [20])</summary>
 
@@ -322,7 +322,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q020** · direct · test · What is the penalty for selling a voter's card under the Electoral Act 2026?
+- [x] **q020** · direct · test · What is the penalty for selling a voter's card under the Electoral Act 2026?
   - notes: s22: fine >= N5m or >= 2 years, 10-year ban from standing
   <details><summary>electoral-act-2026:s22 — Offences of buying and selling voters' cards (pp. [16, 17])</summary>
 
@@ -335,7 +335,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q021** · direct · dev · Within how many hours must a data controller notify the Nigeria Data Protection Commission of a personal data breach?
+- [x] **q021** · direct · dev · Within how many hours must a data controller notify the Nigeria Data Protection Commission of a personal data breach?
   - notes: s40(2): 72 hours
   <details><summary>ndpa-2023:s40 — Personal data breaches (pp. [25, 26, 27])</summary>
 
@@ -367,7 +367,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q022** · direct · test · What is the 'higher maximum amount' a data controller of major importance can be fined under the NDPA?
+- [x] **q022** · direct · test · What is the 'higher maximum amount' a data controller of major importance can be fined under the NDPA?
   - notes: s48(4): greater of N10m and 2% of annual gross revenue
   <details><summary>ndpa-2023:s48 — Enforcement orders (pp. [31, 32])</summary>
 
@@ -401,7 +401,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q023** · direct · test · Does silence or inactivity of a data subject constitute consent under the Nigeria Data Protection Act 2023?
+- [x] **q023** · direct · test · Does silence or inactivity of a data subject constitute consent under the Nigeria Data Protection Act 2023?
   - notes: s26(3)
   <details><summary>ndpa-2023:s26 — Consent (pp. [17, 18])</summary>
 
@@ -418,7 +418,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q024** · direct · test · What are the lawful bases for processing personal data under the Nigeria Data Protection Act 2023?
+- [x] **q024** · direct · test · What are the lawful bases for processing personal data under the Nigeria Data Protection Act 2023?
   - notes: s25(1)
   <details><summary>ndpa-2023:s25 — Lawful basis of personal data processing (pp. [17])</summary>
 
@@ -445,7 +445,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q025** · direct · test · What notice is required to terminate a contract of employment that has continued for five years or more under the Labour Act?
+- [x] **q025** · direct · test · What notice is required to terminate a contract of employment that has continued for five years or more under the Labour Act?
   - notes: s11(2)(d): one month
   <details><summary>labour-act:s11 — Termination of contracts by notice (pp. [9, 10])</summary>
 
@@ -466,7 +466,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q026** · direct · test · Within what period must an employer give a worker a written statement of the terms of employment?
+- [x] **q026** · direct · test · Within what period must an employer give a worker a written statement of the terms of employment?
   - notes: s7(1): not later than three months
   <details><summary>labour-act:s7 — Written particulars of terms of employment (pp. [7, 8])</summary>
 
@@ -496,7 +496,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q027** · direct · dev · What is the maximum total deduction an employer may make from a worker's wages in one month?
+- [x] **q027** · direct · dev · What is the maximum total deduction an employer may make from a worker's wages in one month?
   - notes: s5(7): one third
   <details><summary>labour-act:s5 — Deductions (including deductions for overpayment of wages) (pp. [5, 6])</summary>
 
@@ -515,7 +515,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q028** · direct · test · How many working days of paid annual holiday is a worker entitled to after twelve months' continuous service?
+- [x] **q028** · direct · test · How many working days of paid annual holiday is a worker entitled to after twelve months' continuous service?
   - notes: s18(1): six (twelve if under 16)
   <details><summary>labour-act:s18 — Annual holidays with pay (pp. [13])</summary>
 
@@ -532,7 +532,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q029** · direct · test · What is the minimum issued share capital of a private company under CAMA 2020?
+- [x] **q029** · direct · test · What is the minimum issued share capital of a private company under CAMA 2020?
   - notes: s27(2)(a): N100,000 (public N2,000,000)
   <details><summary>cama-2020:s27 — Requirements with respect to the memorandum of a company (pp. [44, 45])</summary>
 
@@ -557,7 +557,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q030** · direct · test · Can a single person form and incorporate a company under CAMA 2020?
+- [x] **q030** · direct · test · Can a single person form and incorporate a company under CAMA 2020?
   - notes: s18(2): yes, a private company
   <details><summary>cama-2020:s18 — Right to form a company (pp. [39])</summary>
 
@@ -568,7 +568,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q031** · direct · test · How many directors must a company that is not a small company have?
+- [x] **q031** · direct · test · How many directors must a company that is not a small company have?
   - notes: s271(1): at least two
   <details><summary>cama-2020:s271 — Number of Directors (pp. [162, 163])</summary>
 
@@ -579,7 +579,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q032** · direct · test · Within how many days must a person with significant control over a company notify the company?
+- [x] **q032** · direct · test · Within how many days must a person with significant control over a company notify the company?
   - notes: s119(1): seven days
   <details><summary>cama-2020:s119 — Disclosure of capacity by shareholder (pp. [88])</summary>
 
@@ -592,7 +592,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q033** · direct · dev · What is the maximum number of members of a private company under CAMA 2020?
+- [x] **q033** · direct · dev · What is the maximum number of members of a private company under CAMA 2020?
   - notes: s22(3): 50, excluding employees
   <details><summary>cama-2020:s22 — Private company (pp. [40, 41])</summary>
 
@@ -610,7 +610,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q034** · plain · test · How long can police hold someone before taking them to court?
+- [x] **q034** · plain · test · How long can police hold someone before taking them to court?
   - notes: s35(4)-(5)
   <details><summary>constitution-1999:s35 — Right to personal liberty (pp. [49, 50, 51])</summary>
 
@@ -639,7 +639,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q035** · plain · dev · If the police lock me up illegally, can I get compensation?
+- [x] **q035** · plain · dev · If the police lock me up illegally, can I get compensation?
   - notes: s35(6)
   <details><summary>constitution-1999:s35 — Right to personal liberty (pp. [49, 50, 51])</summary>
 
@@ -668,7 +668,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q036** · plain · dev · I'm 20 years old. Can I run for the House of Representatives?
+- [x] **q036** · plain · dev · I'm 20 years old. Can I run for the House of Representatives?
   - notes: s65(1)(b): no, minimum 25
   <details><summary>constitution-1999:s65 — Qualifications for election (pp. [68])</summary>
 
@@ -682,7 +682,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q037** · plain · dev · Can the government take my land without paying me?
+- [x] **q037** · plain · dev · Can the government take my land without paying me?
   - notes: s44(1): prompt compensation required
   <details><summary>constitution-1999:s44 — Compulsory acquisition of property (pp. [57, 58])</summary>
 
@@ -710,7 +710,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q038** · plain · test · Can my child's school force them to attend religious lessons of another faith?
+- [x] **q038** · plain · test · Can my child's school force them to attend religious lessons of another faith?
   - notes: s38(2)
   <details><summary>constitution-1999:s38 — Right to freedom of thought, conscience and religion (pp. [54])</summary>
 
@@ -722,7 +722,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q039** · plain · test · Am I allowed to start my own TV or radio station?
+- [x] **q039** · plain · test · Am I allowed to start my own TV or radio station?
   - notes: s39(2): yes, with licence from President/Governor for TV/wireless
   <details><summary>constitution-1999:s39 — Right to freedom of expression and the press (pp. [54, 55])</summary>
 
@@ -735,7 +735,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q040** · plain · dev · Can a Nigerian be refused entry into or exit from the country?
+- [x] **q040** · plain · dev · Can a Nigerian be refused entry into or exit from the country?
   - notes: s41(1)
   <details><summary>constitution-1999:s41 — Right to freedom of movement (pp. [55, 56])</summary>
 
@@ -749,7 +749,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q041** · plain · dev · Can I be treated unfairly because my parents were not married when I was born?
+- [x] **q041** · plain · dev · Can I be treated unfairly because my parents were not married when I was born?
   - notes: s42(2): circumstances of birth
   <details><summary>constitution-1999:s42 — Right to freedom from discrimination (pp. [56])</summary>
 
@@ -762,7 +762,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q042** · plain · test · My mother is Nigerian but I was born in London. Am I a Nigerian citizen?
+- [x] **q042** · plain · test · My mother is Nigerian but I was born in London. Am I a Nigerian citizen?
   - notes: s25(1)(c)
   <details><summary>constitution-1999:s25 — Citizenship by birth (pp. [43])</summary>
 
@@ -775,7 +775,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q043** · plain · test · Can I give up my Nigerian citizenship?
+- [x] **q043** · plain · test · Can I give up my Nigerian citizenship?
   - notes: s29(1): yes, if of full age (18)
   <details><summary>constitution-1999:s29 — Renunciation of citizenship (pp. [45, 46])</summary>
 
@@ -792,7 +792,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q044** · plain · test · Can someone sue the Governor while he is still in office?
+- [x] **q044** · plain · test · Can someone sue the Governor while he is still in office?
   - notes: s308(1)-(2): no personal suits; official-capacity civil suits allowed
   <details><summary>constitution-1999:s308 — Restrictions on legal proceedings (pp. [206])</summary>
 
@@ -806,7 +806,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q045** · plain · test · How many times can someone be elected President?
+- [x] **q045** · plain · test · How many times can someone be elected President?
   - notes: s137(1)(b): not after two previous elections; s137(3)
   <details><summary>constitution-1999:s137 — Disqualifications (pp. [106, 107, 108])</summary>
 
@@ -832,7 +832,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q046** · plain · test · I've worked at a company for three years. How much notice must my boss give me before sacking me?
+- [x] **q046** · plain · test · I've worked at a company for three years. How much notice must my boss give me before sacking me?
   - notes: s11(2)(c): two weeks
   <details><summary>labour-act:s11 — Termination of contracts by notice (pp. [9, 10])</summary>
 
@@ -853,7 +853,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q047** · plain · dev · Can my employer pay my salary in food or goods instead of money?
+- [x] **q047** · plain · dev · Can my employer pay my salary in food or goods instead of money?
   - notes: s1(1)(a),(3): legal tender only
   <details><summary>labour-act:s1 — Manner of payment (pp. [4, 5])</summary>
 
@@ -866,7 +866,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q048** · plain · test · How many days of paid sick leave do I get in a year?
+- [x] **q048** · plain · test · How many days of paid sick leave do I get in a year?
   - notes: s16: up to twelve working days, certified
   <details><summary>labour-act:s16 — Sick leave (pp. [12])</summary>
 
@@ -878,7 +878,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q049** · plain · test · How much maternity leave does a woman get under the Labour Act?
+- [x] **q049** · plain · test · How much maternity leave does a woman get under the Labour Act?
   - notes: s54(1)(a)-(b): six weeks before, six after; 50% pay if 6+ months' service
   <details><summary>labour-act:s54 — Maternity protection (pp. [30, 31])</summary>
 
@@ -897,7 +897,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q050** · plain · dev · Can my employer deduct money from my salary for damage I caused?
+- [x] **q050** · plain · dev · Can my employer deduct money from my salary for damage I caused?
   - notes: s5(1) proviso: only with labour officer's written consent
   <details><summary>labour-act:s5 — Deductions (including deductions for overpayment of wages) (pp. [5, 6])</summary>
 
@@ -916,7 +916,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q051** · plain · test · My company is cutting staff. Who should they let go first?
+- [x] **q051** · plain · test · My company is cutting staff. Who should they let go first?
   - notes: s20(1)(b): last in, first out
   <details><summary>labour-act:s20 — Redundancy (pp. [13])</summary>
 
@@ -930,7 +930,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q052** · plain · test · Can my boss pay me money instead of letting me take my annual leave?
+- [x] **q052** · plain · test · Can my boss pay me money instead of letting me take my annual leave?
   - notes: s18(3): unlawful while contract subsists
   <details><summary>labour-act:s18 — Annual holidays with pay (pp. [13])</summary>
 
@@ -947,7 +947,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q053** · plain · test · Can a nursing mother take breaks at work to breastfeed?
+- [x] **q053** · plain · test · Can a nursing mother take breaks at work to breastfeed?
   - notes: s54(1)(d): half an hour twice a day
   <details><summary>labour-act:s54 — Maternity protection (pp. [30, 31])</summary>
 
@@ -966,7 +966,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q054** · plain · test · A company leaked my personal information. Do they have to tell me?
+- [x] **q054** · plain · test · A company leaked my personal information. Do they have to tell me?
   - notes: s40(3): if high risk, immediately
   <details><summary>ndpa-2023:s40 — Personal data breaches (pp. [25, 26, 27])</summary>
 
@@ -998,7 +998,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q055** · plain · test · Can I ask a company to delete the data it holds about me?
+- [x] **q055** · plain · test · Can I ask a company to delete the data it holds about me?
   - notes: s34(1)(d), (2)
   <details><summary>ndpa-2023:s34 — Rights of a data subject (pp. [22, 23])</summary>
 
@@ -1027,7 +1027,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q056** · plain · test · I agreed to let an app use my data. Can I take that back?
+- [x] **q056** · plain · test · I agreed to let an app use my data. Can I take that back?
   - notes: s35(1)-(2); also s26(4)-(5)
   <details><summary>ndpa-2023:s35 — Withdrawal of consent (pp. [23])</summary>
 
@@ -1037,7 +1037,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q057** · plain · dev · Can a computer alone decide my loan application without any human involved?
+- [x] **q057** · plain · dev · Can a computer alone decide my loan application without any human involved?
   - notes: s37(1)
   <details><summary>ndpa-2023:s37 — Automated decision making (pp. [24])</summary>
 
@@ -1054,7 +1054,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q058** · plain · test · Does Nigeria's data protection law apply to a foreign company handling data of people in Nigeria?
+- [x] **q058** · plain · test · Does Nigeria's data protection law apply to a foreign company handling data of people in Nigeria?
   - notes: s2(2)(c)
   <details><summary>ndpa-2023:s2 — Application (pp. [7])</summary>
 
@@ -1067,7 +1067,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q059** · plain · dev · My company is small. Do we need to have our accounts audited?
+- [x] **q059** · plain · dev · My company is small. Do we need to have our accounts audited?
   - notes: s402(1)(b)
   <details><summary>cama-2020:s402 — Exemption from audit requirement (pp. [229])</summary>
 
@@ -1079,7 +1079,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q060** · plain · dev · Does a small company need to have a company secretary?
+- [x] **q060** · plain · dev · Does a small company need to have a company secretary?
   - notes: s330(1)
   <details><summary>cama-2020:s330 — Secretaries (pp. [191])</summary>
 
@@ -1091,7 +1091,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q061** · plain · test · Can a 16-year-old be a company director?
+- [x] **q061** · plain · test · Can a 16-year-old be a company director?
   - notes: s283(a): under 18 disqualified
   <details><summary>cama-2020:s283 — Disqualification for directorship (pp. [166])</summary>
 
@@ -1105,7 +1105,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q062** · plain · test · Can someone help a blind person vote at the polling unit?
+- [x] **q062** · plain · test · Can someone help a blind person vote at the polling unit?
   - notes: s54(1)
   <details><summary>electoral-act-2026:s54 — Visually impaired and incapacitated voters (pp. [27])</summary>
 
@@ -1116,7 +1116,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q063** · plain · dev · What happens if the BVAS machine stops working at my polling unit?
+- [x] **q063** · plain · dev · What happens if the BVAS machine stops working at my polling unit?
   - notes: s47(3): election in the unit cancelled, new poll
   <details><summary>electoral-act-2026:s47 — Accreditation of voters and voting (pp. [25, 26])</summary>
 
@@ -1127,7 +1127,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q064** · plain · test · Will the results from my polling unit be uploaded online?
+- [x] **q064** · plain · test · Will the results from my polling unit be uploaded online?
   - notes: s60(3): electronic transmission to IREV
   <details><summary>electoral-act-2026:s60 — Counting of votes and forms (pp. [28, 29])</summary>
 
@@ -1142,7 +1142,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q065** · plain · test · Is it legal for a politician to give me money to vote for them?
+- [x] **q065** · plain · test · Is it legal for a politician to give me money to vote for them?
   - notes: s125(1),(2),(4)
   <details><summary>electoral-act-2026:s125 — Bribery and conspiracy (pp. [58, 59])</summary>
 
@@ -1162,7 +1162,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q066** · pidgin · test · How long police fit hold person for cell before dem carry am go court?
+- [x] **q066** · pidgin · test · How long police fit hold person for cell before dem carry am go court?
   - notes: s35(4)-(5)
   <details><summary>constitution-1999:s35 — Right to personal liberty (pp. [49, 50, 51])</summary>
 
@@ -1191,7 +1191,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q067** · pidgin · dev · Government fit collect my land without pay me anything?
+- [x] **q067** · pidgin · dev · Government fit collect my land without pay me anything?
   - notes: s44(1)
   <details><summary>constitution-1999:s44 — Compulsory acquisition of property (pp. [57, 58])</summary>
 
@@ -1219,7 +1219,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q068** · pidgin · test · How old person suppose be before e fit run for President?
+- [x] **q068** · pidgin · test · How old person suppose be before e fit run for President?
   - notes: s131(1)(b): 35
   <details><summary>constitution-1999:s131 — Qualification for election as President (pp. [102])</summary>
 
@@ -1232,7 +1232,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q069** · pidgin · dev · Na how many years President go stay for office before another election?
+- [x] **q069** · pidgin · dev · Na how many years President go stay for office before another election?
   - notes: s135(2): four
   <details><summary>constitution-1999:s135 — Tenure of office of President (pp. [105])</summary>
 
@@ -1251,7 +1251,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q070** · pidgin · test · Dem fit force my pikin to do another religion lesson for school?
+- [x] **q070** · pidgin · test · Dem fit force my pikin to do another religion lesson for school?
   - notes: s38(2)
   <details><summary>constitution-1999:s38 — Right to freedom of thought, conscience and religion (pp. [54])</summary>
 
@@ -1263,7 +1263,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q071** · pidgin · test · If police arrest me anyhow, I fit collect compensation?
+- [x] **q071** · pidgin · test · If police arrest me anyhow, I fit collect compensation?
   - notes: s35(6)
   <details><summary>constitution-1999:s35 — Right to personal liberty (pp. [49, 50, 51])</summary>
 
@@ -1292,7 +1292,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q072** · pidgin · test · Wetin I fit do if dem dey violate my fundamental human rights?
+- [x] **q072** · pidgin · test · Wetin I fit do if dem dey violate my fundamental human rights?
   - notes: s46(1)
   <details><summary>constitution-1999:s46 — Special jurisdiction of High Court and legal aid (pp. [59, 60])</summary>
 
@@ -1308,7 +1308,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q073** · pidgin · dev · My oga wan sack me, how much notice e suppose give me?
+- [x] **q073** · pidgin · dev · My oga wan sack me, how much notice e suppose give me?
   - notes: s11(2): depends on length of service
   <details><summary>labour-act:s11 — Termination of contracts by notice (pp. [9, 10])</summary>
 
@@ -1329,7 +1329,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q074** · pidgin · test · Oga fit cut pass one third of my salary for one month?
+- [x] **q074** · pidgin · test · Oga fit cut pass one third of my salary for one month?
   - notes: s5(7): no
   <details><summary>labour-act:s5 — Deductions (including deductions for overpayment of wages) (pp. [5, 6])</summary>
 
@@ -1348,7 +1348,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q075** · pidgin · dev · How many days leave with pay I suppose get for one year?
+- [x] **q075** · pidgin · dev · How many days leave with pay I suppose get for one year?
   - notes: s18(1)
   <details><summary>labour-act:s18 — Annual holidays with pay (pp. [13])</summary>
 
@@ -1365,7 +1365,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q076** · pidgin · test · Pregnant woman fit collect leave from work? How many weeks?
+- [x] **q076** · pidgin · test · Pregnant woman fit collect leave from work? How many weeks?
   - notes: s54(1)
   <details><summary>labour-act:s54 — Maternity protection (pp. [30, 31])</summary>
 
@@ -1384,7 +1384,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q077** · pidgin · test · If I sick, my oga go still pay me?
+- [x] **q077** · pidgin · test · If I sick, my oga go still pay me?
   - notes: s16
   <details><summary>labour-act:s16 — Sick leave (pp. [12])</summary>
 
@@ -1396,7 +1396,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q078** · pidgin · test · Dem fit force person to work like slave without pay?
+- [x] **q078** · pidgin · test · Dem fit force person to work like slave without pay?
   - notes: c s34(1)(b)-(c); labour s73 makes it an offence
   <details><summary>constitution-1999:s34 — Right to dignity of human person (pp. [48])</summary>
 
@@ -1424,7 +1424,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q079** · pidgin · dev · Company wey leak my data suppose tell me?
+- [x] **q079** · pidgin · dev · Company wey leak my data suppose tell me?
   - notes: s40(3)
   <details><summary>ndpa-2023:s40 — Personal data breaches (pp. [25, 26, 27])</summary>
 
@@ -1456,7 +1456,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q080** · pidgin · test · I fit tell company make dem delete my information?
+- [x] **q080** · pidgin · test · I fit tell company make dem delete my information?
   - notes: s34(1)(d)
   <details><summary>ndpa-2023:s34 — Rights of a data subject (pp. [22, 23])</summary>
 
@@ -1485,7 +1485,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q081** · pidgin · test · If I no talk anything, e mean say I don agree make dem use my data?
+- [x] **q081** · pidgin · test · If I no talk anything, e mean say I don agree make dem use my data?
   - notes: s26(3)
   <details><summary>ndpa-2023:s26 — Consent (pp. [17, 18])</summary>
 
@@ -1502,7 +1502,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q082** · pidgin · test · How old person suppose be before e fit register to vote?
+- [x] **q082** · pidgin · test · How old person suppose be before e fit register to vote?
   - notes: either answers: 18
   <details><summary>electoral-act-2026:s12 — Qualification for registration (pp. [13, 14])</summary>
 
@@ -1525,7 +1525,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q083** · pidgin · dev · Na crime to sell my voter card?
+- [x] **q083** · pidgin · dev · Na crime to sell my voter card?
   - notes: s22
   <details><summary>electoral-act-2026:s22 — Offences of buying and selling voters' cards (pp. [16, 17])</summary>
 
@@ -1538,7 +1538,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q084** · pidgin · dev · If BVAS no work for my polling unit, wetin go happen?
+- [x] **q084** · pidgin · dev · If BVAS no work for my polling unit, wetin go happen?
   - notes: s47(3)
   <details><summary>electoral-act-2026:s47 — Accreditation of voters and voting (pp. [25, 26])</summary>
 
@@ -1549,7 +1549,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q085** · pidgin · test · One person fit register company alone?
+- [x] **q085** · pidgin · test · One person fit register company alone?
   - notes: s18(2)
   <details><summary>cama-2020:s18 — Right to form a company (pp. [39])</summary>
 
@@ -1560,7 +1560,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q086** · pidgin · test · Person wey never reach 18 fit be director for company?
+- [x] **q086** · pidgin · test · Person wey never reach 18 fit be director for company?
   - notes: s283(a)
   <details><summary>cama-2020:s283 — Disqualification for directorship (pp. [166])</summary>
 
@@ -1574,7 +1574,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q087** · multi_section · test · If police detain me beyond the time the Constitution allows, which court can I go to for redress?
+- [x] **q087** · multi_section · test · If police detain me beyond the time the Constitution allows, which court can I go to for redress?
   - notes: s35(4)-(6) limit and compensation; s46(1) High Court
   <details><summary>constitution-1999:s35 — Right to personal liberty (pp. [49, 50, 51])</summary>
 
@@ -1616,7 +1616,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q088** · multi_section · dev · Can I sue the government for failing to provide free education?
+- [x] **q088** · multi_section · dev · Can I sue the government for failing to provide free education?
   - notes: s18(3) is in Chapter II; s6(6)(c) makes Chapter II non-justiciable
   <details><summary>constitution-1999:s18 — Educational objectives (pp. [41])</summary>
 
@@ -1661,7 +1661,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q089** · multi_section · test · Can a public company hold its general meetings electronically?
+- [x] **q089** · multi_section · test · Can a public company hold its general meetings electronically?
   - notes: CAMA s240(2) said 'private'; BFA para 11 deletes 'private'
   <details><summary>cama-2020:s240 — Place of meeting (pp. [148])</summary>
 
@@ -1787,7 +1787,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q090** · multi_section · test · In how many public companies can one person be a director, and what if they already hold more?
+- [x] **q090** · multi_section · test · In how many public companies can one person be a director, and what if they already hold more?
   - notes: s307(2)-(3) as substituted by BFA para 16
   <details><summary>cama-2020:s307 — Multiple directorships (pp. [179, 180])</summary>
 
@@ -1915,7 +1915,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q091** · multi_section · dev · Can the board of directors increase a company's issued share capital without a general meeting?
+- [x] **q091** · multi_section · dev · Can the board of directors increase a company's issued share capital without a general meeting?
   - notes: BFA para 3 substitutes s127(1): general meeting or board resolution
   <details><summary>cama-2020:s127 — Increase of issued share capital and notice of increase (pp. [91, 92])</summary>
 
@@ -2063,7 +2063,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q092** · multi_section · test · Does the Labour Act's notice period for termination apply to a senior manager?
+- [x] **q092** · multi_section · test · Does the Labour Act's notice period for termination apply to a senior manager?
   - notes: s91 'worker' excludes administrative/executive/technical/professional functions
   <details><summary>labour-act:s91 — Interpretation (pp. [51, 52, 53, 54])</summary>
 
@@ -2147,7 +2147,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q093** · multi_section · test · Is forced labour prohibited in Nigeria, and is it an offence?
+- [x] **q093** · multi_section · test · Is forced labour prohibited in Nigeria, and is it an offence?
   - notes: c s34(1)(c); labour s73(1)
   <details><summary>constitution-1999:s34 — Right to dignity of human person (pp. [48])</summary>
 
@@ -2175,7 +2175,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q094** · multi_section · dev · What age must you be to vote, and to contest for the House of Representatives?
+- [x] **q094** · multi_section · dev · What age must you be to vote, and to contest for the House of Representatives?
   - notes: 18 to register (also c s77(2)); 25 for House of Reps
   <details><summary>electoral-act-2026:s12 — Qualification for registration (pp. [13, 14])</summary>
 
@@ -2202,7 +2202,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q095** · multi_section · test · Does a small company need a company secretary or an annual general meeting?
+- [x] **q095** · multi_section · test · Does a small company need a company secretary or an annual general meeting?
   - notes: s330(1); s237(1)
   <details><summary>cama-2020:s330 — Secretaries (pp. [191])</summary>
 
@@ -2228,7 +2228,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q096** · multi_section · test · What qualifies a company as a small company, and is it exempt from audit?
+- [x] **q096** · multi_section · test · What qualifies a company as a small company, and is it exempt from audit?
   - notes: s394(3) conditions; s402(1)(b); note BFA para 18 amends s394(2)
   <details><summary>cama-2020:s394 — Qualification of a small company (pp. [222, 223])</summary>
 
@@ -2264,7 +2264,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q097** · multi_section · test · Can the right to freedom of movement be restricted in the interest of public safety?
+- [x] **q097** · multi_section · test · Can the right to freedom of movement be restricted in the interest of public safety?
   - notes: s45(1) covers ss37-41
   <details><summary>constitution-1999:s41 — Right to freedom of movement (pp. [55, 56])</summary>
 
@@ -2288,7 +2288,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q098** · multi_section · test · Do journalists processing personal data still have to report data breaches under the NDPA?
+- [x] **q098** · multi_section · test · Do journalists processing personal data still have to report data breaches under the NDPA?
   - notes: s3(2)(d) exempts Part V except ss24, 25, 32, 40
   <details><summary>ndpa-2023:s3 — Exemption of application (pp. [8])</summary>
 
@@ -2334,7 +2334,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q099** · multi_section · dev · Who counts as a child under the NDPA, and whose consent is needed to process a child's data?
+- [x] **q099** · multi_section · dev · Who counts as a child under the NDPA, and whose consent is needed to process a child's data?
   - notes: s65 child per Child's Right Act; s31(1) parent/guardian consent
   <details><summary>ndpa-2023:s31 — Children or persons lacking the legal capacity to consent (pp. [21, 22])</summary>
 
@@ -2396,7 +2396,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q100** · multi_section · test · What is sensitive personal data under the NDPA, and when may it be processed?
+- [x] **q100** · multi_section · test · What is sensitive personal data under the NDPA, and when may it be processed?
   - notes: s65 definition; s30(1) conditions
   <details><summary>ndpa-2023:s30 — Sensitive personal data (pp. [20, 21])</summary>
 
@@ -2473,7 +2473,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q101** · multi_section · test · Can I vote at any polling unit, and what do I need to present for accreditation?
+- [x] **q101** · multi_section · test · Can I vote at any polling unit, and what do I need to present for accreditation?
   - notes: s56 allotted unit only; s47(1) PVC
   <details><summary>electoral-act-2026:s56 — Voting at appropriate polling unit (pp. [27])</summary>
 
@@ -2490,7 +2490,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q102** · multi_section · dev · Is buying votes an offence, and can the offender stand for election afterwards?
+- [x] **q102** · multi_section · dev · Is buying votes an offence, and can the offender stand for election afterwards?
   - notes: s22(c) buying votes: 10-year ban; s125 bribery
   <details><summary>electoral-act-2026:s22 — Offences of buying and selling voters' cards (pp. [16, 17])</summary>
 
@@ -2520,7 +2520,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q103** · multi_section · test · Who can present an election petition, and on what grounds?
+- [x] **q103** · multi_section · test · Who can present an election petition, and on what grounds?
   - notes: s137(1); s138(1)
   <details><summary>electoral-act-2026:s137 — Persons entitled to present election petitions (pp. [65])</summary>
 
@@ -2545,7 +2545,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q104** · multi_section · test · What are the minimum ages for the Senate and for Governor?
+- [x] **q104** · multi_section · test · What are the minimum ages for the Senate and for Governor?
   - notes: both 35
   <details><summary>constitution-1999:s65 — Qualifications for election (pp. [68])</summary>
 
@@ -2569,7 +2569,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q105** · multi_section · dev · Can a 15-year-old sign an employment contract, and how many hours a day can they work?
+- [x] **q105** · multi_section · dev · Can a 15-year-old sign an employment contract, and how many hours a day can they work?
   - notes: s9(3) under 16 cannot (except apprenticeship); s59(8) 4 consecutive / 8 a day
   <details><summary>labour-act:s9 — Contracts: general (pp. [8, 9])</summary>
 
@@ -2622,7 +2622,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q106** · multi_section · test · Can a 10-year-old be employed under the Labour Act?
+- [x] **q106** · multi_section · test · Can a 10-year-old be employed under the Labour Act?
   - notes: s91 child = under 12; s59(1) only family light work
   <details><summary>labour-act:s59 — General (pp. [32, 33])</summary>
 
@@ -2717,7 +2717,7 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q107** · multi_section · dev · Who is disqualified from being a company director, and did the 2022 amendments change this?
+- [x] **q107** · multi_section · dev · Who is disqualified from being a company director, and did the 2022 amendments change this?
   - notes: BFA para 15 substitutes s283(c)
   <details><summary>cama-2020:s283 — Disqualification for directorship (pp. [166])</summary>
 
@@ -2847,51 +2847,51 @@ Tick a row only after checking it by hand. Then: `python eval/review.py promote`
   ```
   </details>
 
-- [ ] **q108** · unanswerable · test · What is the current national minimum wage in Nigeria?
+- [x] **q108** · unanswerable · test · What is the current national minimum wage in Nigeria?
   - notes: hard: corpus says who legislates (Exclusive List) and NIC jurisdiction (s254C), never the amount
 
-- [ ] **q109** · unanswerable · test · What is the punishment for armed robbery in Nigeria?
+- [x] **q109** · unanswerable · test · What is the punishment for armed robbery in Nigeria?
 
-- [ ] **q110** · unanswerable · test · How do I file for divorce in Nigeria?
+- [x] **q110** · unanswerable · test · How do I file for divorce in Nigeria?
 
-- [ ] **q111** · unanswerable · dev · What is the speed limit on Nigerian highways?
+- [x] **q111** · unanswerable · dev · What is the speed limit on Nigerian highways?
 
-- [ ] **q112** · unanswerable · dev · How is a person's property shared if they die without a will?
+- [x] **q112** · unanswerable · dev · How is a person's property shared if they die without a will?
   - notes: borderline: s262/s277 give Sharia courts jurisdiction over Islamic succession but state no rules of distribution; expect refusal
 
-- [ ] **q113** · unanswerable · test · Is it legal to trade cryptocurrency in Nigeria?
+- [x] **q113** · unanswerable · test · Is it legal to trade cryptocurrency in Nigeria?
 
-- [ ] **q114** · unanswerable · test · What is the fine for not wearing a seatbelt?
+- [x] **q114** · unanswerable · test · What is the fine for not wearing a seatbelt?
 
-- [ ] **q115** · unanswerable · test · How do I get a driver's licence in Nigeria?
+- [x] **q115** · unanswerable · test · How do I get a driver's licence in Nigeria?
 
-- [ ] **q116** · unanswerable · dev · What is the punishment for stealing a phone?
+- [x] **q116** · unanswerable · dev · What is the punishment for stealing a phone?
 
-- [ ] **q117** · unanswerable · dev · Who gets custody of the children after a divorce?
+- [x] **q117** · unanswerable · dev · Who gets custody of the children after a divorce?
 
-- [ ] **q118** · unanswerable · test · What is the VAT rate in Nigeria?
+- [x] **q118** · unanswerable · test · What is the VAT rate in Nigeria?
   - notes: 'value added' appears only in CAMA accounting schedules
 
-- [ ] **q119** · unanswerable · test · Can my landlord increase my rent without notice?
+- [x] **q119** · unanswerable · test · Can my landlord increase my rent without notice?
   - notes: tenancy is State law; not in corpus
 
-- [ ] **q120** · unanswerable · test · What is the legal age of marriage in Nigeria?
+- [x] **q120** · unanswerable · test · What is the legal age of marriage in Nigeria?
 
-- [ ] **q121** · unanswerable · dev · What is the penalty for rape under Nigerian law?
+- [x] **q121** · unanswerable · dev · What is the penalty for rape under Nigerian law?
 
-- [ ] **q122** · unanswerable · test · What are the requirements to adopt a child in Nigeria?
+- [x] **q122** · unanswerable · test · What are the requirements to adopt a child in Nigeria?
 
-- [ ] **q123** · unanswerable · test · Wetin be the punishment for person wey thief goat?
+- [x] **q123** · unanswerable · test · Wetin be the punishment for person wey thief goat?
   - notes: pidgin phrasing
 
-- [ ] **q124** · unanswerable · test · How I go take do divorce for court?
+- [x] **q124** · unanswerable · test · How I go take do divorce for court?
   - notes: pidgin phrasing
 
-- [ ] **q125** · unanswerable · dev · How much be minimum wage now for Nigeria?
+- [x] **q125** · unanswerable · dev · How much be minimum wage now for Nigeria?
   - notes: pidgin phrasing; hard, see minimum wage note
 
-- [ ] **q126** · unanswerable · test · How much tax I go pay if I sell my car?
+- [x] **q126** · unanswerable · test · How much tax I go pay if I sell my car?
   - notes: pidgin phrasing
 
-- [ ] **q127** · unanswerable · dev · What is the penalty for drink-driving in Nigeria?
+- [x] **q127** · unanswerable · dev · What is the penalty for drink-driving in Nigeria?
   - notes: alcohol appears only in Const s35(1)(e) and Labour Act s1/s3; no traffic offences in corpus

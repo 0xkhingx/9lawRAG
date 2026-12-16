@@ -29,18 +29,18 @@ finds no merged, truncated or mislabelled sections.
 Write 100–150 questions with verified gold section references. LLM drafting is fine;
 every question gets checked by hand.
 
-- [ ] Direct questions
-- [ ] Plain-language phrasings
-- [ ] Pidgin phrasings
-- [ ] Multi-section and cross-reference questions
-- [ ] Unanswerable questions (outside the corpus)
-- [ ] Split into dev (~40) and test (rest), balanced across types
+- [x] Direct questions
+- [x] Plain-language phrasings
+- [x] Pidgin phrasings
+- [x] Multi-section and cross-reference questions
+- [x] Unanswerable questions (outside the corpus)
+- [x] Split into dev (~40) and test (rest), balanced across types
 
 **Done when:** `eval/questions.jsonl` is complete, verified, and split.
 
 Status: 127 drafted in `eval/questions.draft.jsonl` (gold checked against chunk text, dev/test split
 stratified by type). Hand check in `eval/review.md`; ticked rows go to `questions.jsonl` via
-`python eval/review.py promote`.
+`python eval/review.py promote`. All 127 approved by the owner on 2026-12-16 and promoted.
 
 ## Phase 3: Retrieval experiments (weeks 2–3)
 

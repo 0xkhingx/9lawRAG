@@ -1,6 +1,6 @@
 {
   "config": {
-    "questions": "eval/questions.draft.jsonl",
+    "questions": "eval/questions.jsonl",
     "split": "dev",
     "final": false,
     "k": 5,

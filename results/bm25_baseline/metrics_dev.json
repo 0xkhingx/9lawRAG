@@ -1,11 +1,12 @@
 {
   "config": {
-    "questions": "eval/questions.draft.jsonl",
+    "questions": "eval/questions.jsonl",
     "split": "dev",
     "final": false,
     "k": 5,
     "k1": 1.5,
     "b": 0.75,
+    "stopwords": false,
     "name": "bm25_baseline",
     "seed": 0
   },
