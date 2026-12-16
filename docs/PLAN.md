@@ -38,6 +38,10 @@ every question gets checked by hand.
 
 **Done when:** `eval/questions.jsonl` is complete, verified, and split.
 
+Status: 127 drafted in `eval/questions.draft.jsonl` (gold checked against chunk text, dev/test split
+stratified by type). Hand check in `eval/review.md`; ticked rows go to `questions.jsonl` via
+`python eval/review.py promote`.
+
 ## Phase 3: Retrieval experiments (weeks 2–3)
 
 Measure every stage with recall@5 and MRR, overall and per question type.

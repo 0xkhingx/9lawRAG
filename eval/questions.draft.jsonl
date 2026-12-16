@@ -13,7 +13,7 @@
 {"id": "q013", "question": "Who is a citizen of Nigeria by birth?", "type": "direct", "gold": ["constitution-1999:s25"], "split": "dev", "notes": "s25(1)"}
 {"id": "q014", "question": "Which office holders are immune from civil and criminal proceedings during their period of office?", "type": "direct", "gold": ["constitution-1999:s308"], "split": "test", "notes": "s308(1),(3): President, VP, Governor, Deputy Governor"}
 {"id": "q015", "question": "How long does a proclamation of a state of emergency remain in force unless extended?", "type": "direct", "gold": ["constitution-1999:s305"], "split": "test", "notes": "s305(6)(c): six months"}
-{"id": "q016", "question": "What are the qualifications for registration as a voter under the Electoral Act 2026?", "type": "direct", "gold": ["electoral-act-2026:s12"], "split": "test", "notes": "s12(1): citizen, 18, resident/working/originating in the area, not disqualified"}
+{"id": "q016", "question": "What are the qualifications for registration as a voter under the Electoral Act 2026?", "type": "direct", "gold": ["electoral-act-2026:s12"], "split": "test", "notes": "s12(1): citizen; 18; ordinarily resident, works in and originates from the area; presents himself; no legal incapacity"}
 {"id": "q017", "question": "What is the maximum election expense for a presidential candidate under the Electoral Act 2026?", "type": "direct", "gold": ["electoral-act-2026:s92"], "split": "test", "notes": "s92(2): N10,000,000,000"}
 {"id": "q018", "question": "What happens where the votes cast at a polling unit exceed the number of accredited voters?", "type": "direct", "gold": ["electoral-act-2026:s51"], "split": "dev", "notes": "s51(2): result cancelled"}
 {"id": "q019", "question": "How many days before an election must INEC publish the notice of election?", "type": "direct", "gold": ["electoral-act-2026:s28"], "split": "dev", "notes": "s28(1): not later than 300 days"}
@@ -109,7 +109,7 @@
 {"id": "q109", "question": "What is the punishment for armed robbery in Nigeria?", "type": "unanswerable", "gold": [], "split": "test", "notes": ""}
 {"id": "q110", "question": "How do I file for divorce in Nigeria?", "type": "unanswerable", "gold": [], "split": "test", "notes": ""}
 {"id": "q111", "question": "What is the speed limit on Nigerian highways?", "type": "unanswerable", "gold": [], "split": "dev", "notes": ""}
-{"id": "q112", "question": "How is a person's property shared if they die without a will?", "type": "unanswerable", "gold": [], "split": "dev", "notes": "Sharia/customary court jurisdiction (s262, s277) touches succession but gives no rules"}
+{"id": "q112", "question": "How is a person's property shared if they die without a will?", "type": "unanswerable", "gold": [], "split": "dev", "notes": "borderline: s262/s277 give Sharia courts jurisdiction over Islamic succession but state no rules of distribution; expect refusal"}
 {"id": "q113", "question": "Is it legal to trade cryptocurrency in Nigeria?", "type": "unanswerable", "gold": [], "split": "test", "notes": ""}
 {"id": "q114", "question": "What is the fine for not wearing a seatbelt?", "type": "unanswerable", "gold": [], "split": "test", "notes": ""}
 {"id": "q115", "question": "How do I get a driver's licence in Nigeria?", "type": "unanswerable", "gold": [], "split": "test", "notes": ""}
@@ -124,4 +124,4 @@
 {"id": "q124", "question": "How I go take do divorce for court?", "type": "unanswerable", "gold": [], "split": "test", "notes": "pidgin phrasing"}
 {"id": "q125", "question": "How much be minimum wage now for Nigeria?", "type": "unanswerable", "gold": [], "split": "dev", "notes": "pidgin phrasing; hard, see minimum wage note"}
 {"id": "q126", "question": "How much tax I go pay if I sell my car?", "type": "unanswerable", "gold": [], "split": "test", "notes": "pidgin phrasing"}
-{"id": "q127", "question": "Can I be arrested for posting criticism of a politician on social media?", "type": "unanswerable", "gold": [], "split": "dev", "notes": "hard: s39 free expression is related, but the offence (Cybercrimes Act) is outside the corpus"}
+{"id": "q127", "question": "What is the penalty for drink-driving in Nigeria?", "type": "unanswerable", "gold": [], "split": "dev", "notes": "alcohol appears only in Const s35(1)(e) and Labour Act s1/s3; no traffic offences in corpus"}
