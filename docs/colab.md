@@ -5,6 +5,8 @@ embeddings are cached on Google Drive, and only `results/` comes back to the rep
 
 **Quickest:** open [`docs/colab_runner.ipynb` in Colab](https://colab.research.google.com/github/0xkhingx/9lawRAG/blob/master/docs/colab_runner.ipynb),
 set Runtime → Change runtime type → T4 GPU, and Run all. It runs the cells below and downloads `results.zip`.
+While the repo is private: open it via File → Open notebook → GitHub → tick "Include private repos"
+(authorises Colab), and add a GitHub token as the Colab Secret `GITHUB_TOKEN` so the clone cell can fetch the code.
 
 By hand:
 
