@@ -3,6 +3,11 @@
 Full-corpus embedding and reranking run on Colab (CLAUDE.md). Code and data come from GitHub,
 embeddings are cached on Google Drive, and only `results/` comes back to the repo.
 
+**Quickest:** open [`docs/colab_runner.ipynb` in Colab](https://colab.research.google.com/github/0xkhingx/9lawRAG/blob/master/docs/colab_runner.ipynb),
+set Runtime → Change runtime type → T4 GPU, and Run all. It runs the cells below and downloads `results.zip`.
+
+By hand:
+
 1. Push local commits first (`git push`): Colab clones from GitHub.
 2. New notebook, Runtime → Change runtime type → T4 GPU. Then run these cells:
 
