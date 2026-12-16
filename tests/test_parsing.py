@@ -349,5 +349,8 @@ def test_amendment_backlinks():
     parsing._link_amendments(chunks)
     s78 = [c for c in chunks if c["id"] == "cama-2020:s78"][0]
     assert "bfa-2022:sch1-p1" in s78["cross_refs"]
-    p1_piece2 = [c for c in chunks if c["id"] == "bfa-2022:sch1-p1"][1]
-    assert p1_piece2["cross_refs"] == ["cama-2020:s181", "cama-2020:s207", "cama-2020:s222"]  # back-links don't cascade
+    p1 = [c for c in chunks if c["id"] == "bfa-2022:sch1-p1"]
+    assert p1[1]["cross_refs"] == ["cama-2020:s171", "cama-2020:s181", "cama-2020:s207"]  # back-links don't cascade
+    # pieces break between amendments, never inside one (s283's new paragraph (c) stays with its heading)
+    assert all(c["text"].split("\n", 1)[1].startswith("Amendment of ") for c in p1)
+    assert any("Amendment of section 283" in c["text"] and "removed under section 288" in c["text"] for c in p1)

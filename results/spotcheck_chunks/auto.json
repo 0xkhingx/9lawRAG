@@ -3,32 +3,39 @@
   "n": 30,
   "rows": [
     {
-      "id": "bfa-2022:sch1-p2",
-      "piece": null,
+      "id": "bfa-2022:sch1-p1",
+      "piece": "5/5",
       "source_pages": [
-        13,
-        14
+        9,
+        10,
+        11,
+        12,
+        13
       ],
-      "n_words": 270,
+      "n_words": 162,
       "coverage": 1.0,
       "missing": [],
-      "page_coverage": 0.9603,
+      "page_coverage": 0.9694,
       "page_uncovered": [
+        "2022 no 5 a 103",
+        "section 9",
+        "104 2022 no 5 business facilitation miscellaneous provisions act 2022 a",
+        "2022 no 5 a 105 business facilitation miscellaneous provisions act 2022",
+        "a 106 2022 no 5",
         "2022 no 5 a 107",
-        "part ii nigerian export promotion council act",
-        "a 108 2022 no 5 business facilitation miscellaneous provisions act 2022"
+        "part ii nigerian export promotion council act"
       ]
     },
     {
       "id": "bfa-2022:sch1-p3",
-      "piece": "2/2",
+      "piece": "1/2",
       "source_pages": [
         14,
         15,
         16
       ],
-      "n_words": 230,
-      "coverage": 0.9913,
+      "n_words": 364,
+      "coverage": 0.9945,
       "missing": [
         "consequential amendments"
       ],

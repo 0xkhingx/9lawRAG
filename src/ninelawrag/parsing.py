@@ -619,12 +619,14 @@ def _pack(units):
 
 
 def _split(text):
-    """Split at top-level subsection boundaries "(1)", "(2)", ... when the section is too long."""
+    """Split at top-level subsection boundaries "(1)", "(2)", ... when the section is too long.
+
+    BFA schedule Parts split at their "Amendment of section N" headings, so an amendment stays in one piece."""
     if len(text.split()) <= MAX_WORDS:
         return [text]
     units, buf = [], []
     for line in text.split("\n"):
-        if re.match(r"^\(\d+[A-Z]*\)", line) and buf:
+        if re.match(r"^(\(\d+[A-Z]*\)|Amendment of )", line) and buf:
             units.append("\n".join(buf))
             buf = []
         buf.append(line)
