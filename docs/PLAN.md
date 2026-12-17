@@ -77,9 +77,9 @@ numbers to compare an LLM against. A free route: a small open model (e.g. 7-8B, 
 
 - [x] FastAPI service wrapping the pipeline (`api/main.py`)
 - [ ] Vector store: Qdrant (local Docker or Qdrant Cloud) or pgvector
-- [ ] Next.js frontend; every citation clickable, opening the section text beside
-      the answer
-- [ ] Clear "information, not legal advice" notice (in every API response; UI pending)
+- [x] Next.js frontend; every citation clickable, opening the section text beside
+      the answer (`web/`; references and design notes in `web/README.md`)
+- [x] Clear "information, not legal advice" notice (every API response and every answer in the UI)
 - [ ] Deployed and publicly reachable
 
 **Done when:** someone else can ask a question and verify the answer from the cited

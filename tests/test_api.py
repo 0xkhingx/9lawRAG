@@ -63,3 +63,14 @@ def test_sections_and_llm_not_configured(client):
     api.state["backend"] = api.LLM()
     assert client.post("/ask", json={"question": "anything at all"}).status_code == 503
     assert client.get("/health").json()["backend"] == "LLM"
+
+
+def test_build_sections_on_real_corpus():
+    from ninelawrag.retrieval import load_chunks
+    secs = api.build_sections(load_chunks())
+    s127 = secs["cama-2020:s127"]
+    assert s127["amended_by"] == ["bfa-2022:sch1-p1"] and s127["version"].startswith("Act No. 3 of 2020")
+    s35 = secs["constitution-1999:s35"]
+    assert (s35["chapter"], s35["chapter_title"]) == ("IV", "Fundamental Rights") and s35["amended_by"] == []
+    assert "(4) Any person who is arrested" in s35["text"] and "Section 35:" not in s35["text"]  # pieces, no headings
+    assert secs["bfa-2022:sch1-p1"]["amended_by"] == []  # the amending act itself is not "amended by" itself
