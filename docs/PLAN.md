@@ -59,23 +59,27 @@ configuration is chosen (on dev) for Phase 4.
 
 ## Phase 4: Generation and faithfulness (weeks 3–4)
 
-- [ ] Prompt: answer only from retrieved sections, cite each claim, refuse when
-      nothing relevant is retrieved
-- [ ] Faithfulness: is each claim supported by its cited section?
-- [ ] Citation accuracy: are the cited sections the correct ones?
-- [ ] Correct refusal rate on unanswerable questions
-- [ ] LLM-as-judge for scale; hand-check a sample and report agreement rate
+- [x] Prompt: answer only from retrieved sections, cite each claim, refuse when
+      nothing relevant is retrieved (`generation.py`; citations outside the context become refusals)
+- [ ] Faithfulness: is each claim supported by its cited section? (judge code in `judge.py`; needs a model)
+- [x] Citation accuracy: are the cited sections the correct ones? (metric built; LLM numbers pending)
+- [x] Correct refusal rate on unanswerable questions (metric built; LLM numbers pending)
+- [ ] LLM-as-judge for scale; hand-check a sample and report agreement rate (agreement/kappa built)
 - [ ] Final numbers on the test split
 
 **Done when:** all three metrics are reported on test, with judge agreement.
 
+Status: no model API budget yet. Everything except `generation.LLM.complete()` is built and tested; a
+model-free extractive baseline (`--backend extractive`) runs end to end and gives refusal and citation
+numbers to compare an LLM against. A free route: a small open model (e.g. 7-8B, 4-bit) on the Colab GPU.
+
 ## Phase 5: The product (weeks 4–5)
 
-- [ ] FastAPI service wrapping the pipeline
+- [x] FastAPI service wrapping the pipeline (`api/main.py`)
 - [ ] Vector store: Qdrant (local Docker or Qdrant Cloud) or pgvector
 - [ ] Next.js frontend; every citation clickable, opening the section text beside
       the answer
-- [ ] Clear "information, not legal advice" notice
+- [ ] Clear "information, not legal advice" notice (in every API response; UI pending)
 - [ ] Deployed and publicly reachable
 
 **Done when:** someone else can ask a question and verify the answer from the cited

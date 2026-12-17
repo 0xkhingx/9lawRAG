@@ -99,11 +99,15 @@ class Dense:
             path.parent.mkdir(parents=True, exist_ok=True)
             np.save(path, self.emb)
 
-    def search(self, query, k=10):
-        """Top-k (section_id, cosine), best piece per section."""
+    def piece_scores(self, query):
+        """Cosine of the query against every chunk, in corpus order."""
         q = self.model.encode([self.query_prefix + query], normalize_embeddings=True, convert_to_numpy=True)[0]
+        return (self.emb @ q).tolist()
+
+    def search(self, query, k=10, scores=None):
+        """Top-k (section_id, cosine), best piece per section. Pass `scores` to reuse piece_scores()."""
         best = {}
-        for sid, s in zip(self.ids, (self.emb @ q).tolist()):
+        for sid, s in zip(self.ids, scores if scores is not None else self.piece_scores(query)):
             if s > best.get(sid, -2.0):
                 best[sid] = s
         return sorted(best.items(), key=lambda x: -x[1])[:k]

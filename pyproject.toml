@@ -5,7 +5,10 @@ requires-python = ">=3.11"
 dependencies = ["pymupdf"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+# retrieval and generation: dense embeddings, cross-encoders (GPU runs on Colab, see docs/colab.md)
+ml = ["numpy", "sentence-transformers"]
+api = ["fastapi", "uvicorn"]
+dev = ["pytest", "httpx"]
 
 [build-system]
 requires = ["setuptools>=68"]
