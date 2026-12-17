@@ -46,11 +46,11 @@ stratified by type). Hand check in `eval/review.md`; ticked rows go to `question
 
 Measure every stage with recall@5 and MRR, overall and per question type.
 
-- [ ] BM25 baseline
-- [ ] Dense embeddings (BGE or E5 via sentence-transformers) — Colab
-- [ ] Hybrid retrieval with reciprocal rank fusion
-- [ ] Cross-encoder reranker on top — Colab
-- [ ] Cross-reference expansion: fetch sections that retrieved sections point to;
+- [x] BM25 baseline
+- [x] Dense embeddings (BGE or E5 via sentence-transformers) — Colab
+- [x] Hybrid retrieval with reciprocal rank fusion
+- [x] Cross-encoder reranker on top — Colab
+- [x] Cross-reference expansion: fetch sections that retrieved sections point to;
       measure the effect on multi-section questions
 - [ ] Stretch: fine-tune the embedding model if plain-language/Pidgin recall is weak
 
