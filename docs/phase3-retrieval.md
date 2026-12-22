@@ -55,3 +55,28 @@ Plain and Pidgin questions are the meaningful comparison.
 
 Hybrid BM25 (stopwords) + bge-base-en-v1.5, RRF c=60, depth 100, top 5 plus up to 2 cross-referenced
 sections per top section (`--model BAAI/bge-base-en-v1.5 --hybrid --expand 2`).
+
+## Test split (final, run once)
+
+Run once on 2026-12-22 (Colab T4) with the frozen configuration above; nothing was changed afterwards.
+71 answerable test questions (13 unanswerable not scored for retrieval). Runs: `results/<name>/metrics_test.json`.
+
+| run | hit@5 | all@5 | MRR@10 | direct | plain | pidgin | multi hit@5 | context all (size) |
+|---|---|---|---|---|---|---|---|---|
+| BM25 | 0.65 | 0.58 | 0.49 | 0.86 | 0.43 | 0.50 | 0.79 | |
+| BM25 + stopwords | 0.69 | 0.62 | 0.54 | 0.86 | 0.57 | 0.50 | 0.79 | |
+| **hybrid bge-base + expand 2** | **0.80** | 0.73 | 0.68 | 0.95 | 0.71 | 0.57 | 0.93 | 0.77 (6.9) |
+
+Dev said 0.94; test says 0.80. The gain over BM25 holds (+0.15 hit@5), but dev overstated it: with
+36 dev questions one question is ~3 points, and the configuration was picked as the best of 11 dev runs.
+
+- **Pidgin is the weak spot: 0.57** (dev 0.86, 14 test questions). Misses include "How old person suppose
+  be before e fit run for President?" (s131) and "I fit tell company make dem delete my information?"
+  (NDPA s34). Dev Pidgin looked solved; test shows it is not.
+- **Plain-language misses are vocabulary gaps** again: "cutting staff ... who should they let go first"
+  (Labour Act s20, redundancy), "help a blind person vote" (Electoral Act s54), "16-year-old ... director"
+  (CAMA s283).
+- Direct questions are near ceiling (0.95), as on dev, because they echo the statute's wording.
+
+These failures were read for this write-up only. Any change they suggest needs a fresh question set to
+measure it, not this test split.
