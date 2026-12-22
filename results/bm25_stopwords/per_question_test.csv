@@ -1,0 +1,72 @@
+id,type,hit@5,all@5,recall@5,mrr@10,gold,top
+q001,direct,1.0,1.0,1.0,0.5,constitution-1999:s131,constitution-1999:s29 constitution-1999:s131 constitution-1999:s26 constitution-1999:sch3-p1 constitution-1999:s27
+q005,direct,0.0,0.0,0.0,0.14285714285714285,constitution-1999:s135,ndpa-2023:s11 constitution-1999:s146 constitution-1999:s139 constitution-1999:s233 constitution-1999:s239
+q006,direct,1.0,1.0,1.0,1.0,constitution-1999:s35,constitution-1999:s35 labour-act:s81 cama-2020:s614 cama-2020:s351 cama-2020:s612
+q007,direct,1.0,1.0,1.0,1.0,constitution-1999:s143,constitution-1999:s143 constitution-1999:s188 electoral-act-2026:s114 constitution-1999:s292 constitution-1999:s136
+q008,direct,1.0,1.0,1.0,0.5,constitution-1999:s143,constitution-1999:sch3-p1 constitution-1999:s143 constitution-1999:s231 constitution-1999:sch7 constitution-1999:s84
+q009,direct,1.0,1.0,1.0,1.0,constitution-1999:s10,constitution-1999:s10 constitution-1999:s317 constitution-1999:s162 constitution-1999:s5 constitution-1999:s15
+q011,direct,0.0,0.0,0.0,0.16666666666666666,constitution-1999:s46,constitution-1999:s232 constitution-1999:s44 constitution-1999:s239 constitution-1999:s243 constitution-1999:s234
+q014,direct,1.0,1.0,1.0,1.0,constitution-1999:s308,constitution-1999:s308 constitution-1999:s233 constitution-1999:s272 constitution-1999:s241 constitution-1999:s257
+q015,direct,1.0,1.0,1.0,1.0,constitution-1999:s305,constitution-1999:s305 constitution-1999:s45 labour-act:sch1 constitution-1999:s105 constitution-1999:s285
+q016,direct,1.0,1.0,1.0,0.2,electoral-act-2026:s12,electoral-act-2026:sch3 electoral-act-2026:s155 electoral-act-2026:s14 electoral-act-2026:s18 electoral-act-2026:s12
+q017,direct,1.0,1.0,1.0,1.0,electoral-act-2026:s92,electoral-act-2026:s92 constitution-1999:s134 electoral-act-2026:s34 electoral-act-2026:s125 constitution-1999:s133
+q020,direct,1.0,1.0,1.0,1.0,electoral-act-2026:s22,electoral-act-2026:s22 electoral-act-2026:s18 electoral-act-2026:s13 electoral-act-2026:s121 electoral-act-2026:sch3
+q022,direct,1.0,1.0,1.0,0.5,ndpa-2023:s48,ndpa-2023:s49 ndpa-2023:s48 ndpa-2023:s44 ndpa-2023:s32 ndpa-2023:s45
+q023,direct,1.0,1.0,1.0,1.0,ndpa-2023:s26,ndpa-2023:s26 ndpa-2023:s34 ndpa-2023:s43 ndpa-2023:s30 ndpa-2023:s66
+q024,direct,0.0,0.0,0.0,0.16666666666666666,ndpa-2023:s25,ndpa-2023:s30 ndpa-2023:s24 ndpa-2023:s34 ndpa-2023:s1 ndpa-2023:s65
+q025,direct,1.0,1.0,1.0,1.0,labour-act:s11,labour-act:s11 cama-2020:s317 labour-act:s49 labour-act:s7 labour-act:s59
+q026,direct,1.0,1.0,1.0,1.0,labour-act:s7,labour-act:s7 labour-act:s2 labour-act:s6 labour-act:s17 labour-act:s38
+q028,direct,1.0,1.0,1.0,1.0,labour-act:s18,labour-act:s18 labour-act:s16 constitution-1999:s27 labour-act:s7 labour-act:s17
+q029,direct,1.0,1.0,1.0,0.3333333333333333,cama-2020:s27,cama-2020:s124 cama-2020:s25 cama-2020:s27 cama-2020:s57 cama-2020:s127
+q030,direct,1.0,1.0,1.0,1.0,cama-2020:s18,cama-2020:s18 cama-2020:s41 bfa-2022:sch1-p3 cama-2020:s266 cama-2020:s317
+q031,direct,1.0,1.0,1.0,0.5,cama-2020:s271,cama-2020:s396 cama-2020:s271 cama-2020:sch8-p2 cama-2020:sch7-p2 cama-2020:s395
+q032,direct,1.0,1.0,1.0,1.0,cama-2020:s119,cama-2020:s119 cama-2020:s791 cama-2020:s868 cama-2020:s121 cama-2020:s309
+q034,plain,0.0,0.0,0.0,0.0,constitution-1999:s35,constitution-1999:s215 constitution-1999:s216 electoral-act-2026:s57 constitution-1999:s94 constitution-1999:s52
+q038,plain,1.0,1.0,1.0,1.0,constitution-1999:s38,constitution-1999:s38 electoral-act-2026:s155 ndpa-2023:s31 constitution-1999:s15 cama-2020:s312
+q039,plain,1.0,1.0,1.0,0.25,constitution-1999:s39,electoral-act-2026:sch3 constitution-1999:sch2-p2 constitution-1999:s22 constitution-1999:s39 bfa-2022:s8
+q042,plain,1.0,1.0,1.0,1.0,constitution-1999:s25,constitution-1999:s25 constitution-1999:s28 bfa-2022:sch1-p16 constitution-1999:s31 constitution-1999:s26
+q043,plain,1.0,1.0,1.0,0.3333333333333333,constitution-1999:s29,constitution-1999:s28 constitution-1999:s32 constitution-1999:s29 bfa-2022:sch1-p16 constitution-1999:s30
+q044,plain,0.0,0.0,0.0,0.0,constitution-1999:s308,electoral-act-2026:s39 constitution-1999:s187 constitution-1999:s191 constitution-1999:s181 constitution-1999:s184
+q045,plain,0.0,0.0,0.0,0.0,constitution-1999:s137,constitution-1999:s136 constitution-1999:s142 constitution-1999:s50 constitution-1999:s300 constitution-1999:s306
+q046,plain,1.0,1.0,1.0,1.0,labour-act:s11,labour-act:s11 cama-2020:sch1-p3 cama-2020:s261 cama-2020:s463 cama-2020:s120
+q048,plain,1.0,1.0,1.0,1.0,labour-act:s16,labour-act:s16 constitution-1999:s300 cama-2020:sch4-p3 cama-2020:s280 cama-2020:sch2-p6
+q049,plain,1.0,1.0,1.0,1.0,labour-act:s54,labour-act:s54 cama-2020:sch1-p3 labour-act:s56 labour-act:s91 labour-act:s39
+q051,plain,0.0,0.0,0.0,0.0,labour-act:s20,constitution-1999:s318 ndpa-2023:s17 electoral-act-2026:sch1 cama-2020:s480 constitution-1999:s51
+q052,plain,0.0,0.0,0.0,0.0,labour-act:s18,labour-act:s19 cama-2020:s606 cama-2020:s293 cama-2020:s54 cama-2020:s605
+q053,plain,1.0,1.0,1.0,1.0,labour-act:s54,labour-act:s54 labour-act:s13 labour-act:s22 labour-act:s17 labour-act:s33
+q054,plain,1.0,1.0,1.0,0.25,ndpa-2023:s40,cama-2020:s334 ndpa-2023:s65 ndpa-2023:s27 ndpa-2023:s40 ndpa-2023:s5
+q055,plain,0.0,0.0,0.0,0.0,ndpa-2023:s34,ndpa-2023:s40 cama-2020:sch2-p3 ndpa-2023:s58 cama-2020:s269 constitution-1999:sch5-p1
+q056,plain,0.0,0.0,0.0,0.0,ndpa-2023:s35,cama-2020:s795 ndpa-2023:s6 ndpa-2023:s29 ndpa-2023:s1 ndpa-2023:s25
+q058,plain,1.0,1.0,1.0,0.2,ndpa-2023:s2,ndpa-2023:s46 ndpa-2023:s65 ndpa-2023:s30 ndpa-2023:s5 ndpa-2023:s2
+q061,plain,0.0,0.0,0.0,0.0,cama-2020:s283,cama-2020:s278 cama-2020:sch3-p1 cama-2020:sch2-p3 cama-2020:sch4-p1 cama-2020:sch2-p5
+q062,plain,0.0,0.0,0.0,0.0,electoral-act-2026:s54,electoral-act-2026:s56 electoral-act-2026:s59 electoral-act-2026:s58 electoral-act-2026:s126 electoral-act-2026:s51
+q064,plain,1.0,1.0,1.0,1.0,electoral-act-2026:s60,electoral-act-2026:s60 electoral-act-2026:s62 electoral-act-2026:s58 electoral-act-2026:s43 electoral-act-2026:s56
+q065,plain,1.0,1.0,1.0,1.0,electoral-act-2026:s125,electoral-act-2026:s125 cama-2020:s309 labour-act:s1 cama-2020:s155 electoral-act-2026:s131
+q066,pidgin,0.0,0.0,0.0,0.0,constitution-1999:s35,constitution-1999:s216 electoral-act-2026:s144 electoral-act-2026:s95 electoral-act-2026:s57 constitution-1999:s215
+q068,pidgin,0.0,0.0,0.0,0.0,constitution-1999:s131,constitution-1999:s135 electoral-act-2026:s112 constitution-1999:s180 constitution-1999:s136 ndpa-2023:s11
+q070,pidgin,1.0,1.0,1.0,0.5,constitution-1999:s38,constitution-1999:s10 constitution-1999:s38 constitution-1999:s42 constitution-1999:s318 electoral-act-2026:s79
+q071,pidgin,1.0,1.0,1.0,0.3333333333333333,constitution-1999:s35,constitution-1999:s216 electoral-act-2026:s57 constitution-1999:s35 constitution-1999:s215 constitution-1999:sch3-p1
+q072,pidgin,0.0,0.0,0.0,0.0,constitution-1999:s46,ndpa-2023:s37 constitution-1999:s21 ndpa-2023:s3 constitution-1999:s17 constitution-1999:s44
+q074,pidgin,1.0,1.0,1.0,1.0,labour-act:s5,labour-act:s5 labour-act:s15 constitution-1999:s96 constitution-1999:s54 cama-2020:s290
+q076,pidgin,1.0,1.0,1.0,1.0,labour-act:s54,labour-act:s54 electoral-act-2026:sch1 labour-act:s56 labour-act:s17 constitution-1999:s300
+q077,pidgin,1.0,1.0,1.0,0.5,labour-act:s16,labour-act:s7 labour-act:s16 cama-2020:s572 constitution-1999:s96 cama-2020:s428
+q078,pidgin,0.0,0.0,0.0,0.0,constitution-1999:s34 labour-act:s73,labour-act:s17 labour-act:s24 labour-act:s61 cama-2020:s769 labour-act:s55
+q080,pidgin,0.0,0.0,0.0,0.0,ndpa-2023:s34,cama-2020:s133 cama-2020:s64 cama-2020:s559 cama-2020:s708 cama-2020:s327
+q081,pidgin,0.0,0.0,0.0,0.0,ndpa-2023:s26,ndpa-2023:s52 ndpa-2023:s24 ndpa-2023:s58 ndpa-2023:s1 ndpa-2023:s29
+q082,pidgin,1.0,0.0,0.5,0.5,electoral-act-2026:s12 constitution-1999:s77,electoral-act-2026:s57 electoral-act-2026:s12 electoral-act-2026:s44 electoral-act-2026:s9 cama-2020:s251
+q085,pidgin,0.0,0.0,0.0,0.0,cama-2020:s18,cama-2020:s110 cama-2020:s105 cama-2020:s39 cama-2020:s115 cama-2020:s176
+q086,pidgin,1.0,1.0,1.0,0.25,cama-2020:s283,cama-2020:s673 cama-2020:s212 cama-2020:s269 cama-2020:s283 cama-2020:s720
+q087,multi_section,0.0,0.0,0.0,0.0,constitution-1999:s35 constitution-1999:s46,electoral-act-2026:sch1 constitution-1999:s216 constitution-1999:s215 constitution-1999:s214 constitution-1999:s64
+q089,multi_section,1.0,0.0,0.5,1.0,cama-2020:s240 bfa-2022:sch1-p1,cama-2020:s240 cama-2020:s237 cama-2020:s243 cama-2020:s190 cama-2020:s266
+q090,multi_section,1.0,1.0,1.0,1.0,cama-2020:s307 bfa-2022:sch1-p1,cama-2020:s307 cama-2020:s277 cama-2020:s301 bfa-2022:sch1-p1 cama-2020:s275
+q092,multi_section,1.0,0.0,0.5,0.2,labour-act:s91 labour-act:s11,labour-act:s7 cama-2020:s518 cama-2020:s483 labour-act:s59 labour-act:s11
+q093,multi_section,1.0,1.0,1.0,1.0,constitution-1999:s34 labour-act:s73,labour-act:s73 constitution-1999:s34 labour-act:s78 labour-act:s74 labour-act:s26
+q095,multi_section,1.0,0.0,0.5,1.0,cama-2020:s330 cama-2020:s237,cama-2020:s237 cama-2020:s421 cama-2020:s240 cama-2020:s417 cama-2020:sch7-p1
+q096,multi_section,1.0,1.0,1.0,1.0,cama-2020:s394 cama-2020:s402,cama-2020:s402 cama-2020:s396 cama-2020:s395 cama-2020:s394 cama-2020:s397
+q097,multi_section,1.0,1.0,1.0,1.0,constitution-1999:s41 constitution-1999:s45,constitution-1999:s41 constitution-1999:s45 constitution-1999:s38 constitution-1999:s36 constitution-1999:s39
+q098,multi_section,0.0,0.0,0.0,0.1111111111111111,ndpa-2023:s3 ndpa-2023:s40,ndpa-2023:s36 ndpa-2023:s2 ndpa-2023:s28 ndpa-2023:s34 ndpa-2023:s25
+q100,multi_section,1.0,1.0,1.0,1.0,ndpa-2023:s30 ndpa-2023:s65,ndpa-2023:s30 ndpa-2023:s24 ndpa-2023:s36 ndpa-2023:s65 ndpa-2023:s34
+q101,multi_section,1.0,1.0,1.0,1.0,electoral-act-2026:s56 electoral-act-2026:s47,electoral-act-2026:s47 electoral-act-2026:s46 electoral-act-2026:s62 electoral-act-2026:s56 electoral-act-2026:s51
+q103,multi_section,1.0,1.0,1.0,0.5,electoral-act-2026:s137 electoral-act-2026:s138,electoral-act-2026:sch1 electoral-act-2026:s138 electoral-act-2026:s137 cama-2020:s366 cama-2020:s784
+q104,multi_section,0.0,0.0,0.0,0.0,constitution-1999:s65 constitution-1999:s177,constitution-1999:s306 constitution-1999:s296 labour-act:s62 constitution-1999:s68 cama-2020:s124
+q106,multi_section,1.0,0.0,0.5,0.3333333333333333,labour-act:s59 labour-act:s91,labour-act:s88 labour-act:s61 labour-act:s59 labour-act:s33 labour-act:s55

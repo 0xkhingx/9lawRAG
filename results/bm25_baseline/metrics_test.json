@@ -1,0 +1,51 @@
+{
+  "config": {
+    "questions": "eval/questions.jsonl",
+    "split": "test",
+    "final": true,
+    "k": 5,
+    "k1": 1.5,
+    "b": 0.75,
+    "stopwords": false,
+    "name": "bm25_baseline",
+    "seed": 0
+  },
+  "n_unanswerable_skipped": 13,
+  "metrics": {
+    "overall": {
+      "n": 71,
+      "hit@5": 0.6479,
+      "all@5": 0.5775,
+      "recall@5": 0.6127,
+      "mrr@10": 0.4947
+    },
+    "direct": {
+      "n": 22,
+      "hit@5": 0.8636,
+      "all@5": 0.8636,
+      "recall@5": 0.8636,
+      "mrr@10": 0.7247
+    },
+    "plain": {
+      "n": 21,
+      "hit@5": 0.4286,
+      "all@5": 0.4286,
+      "recall@5": 0.4286,
+      "mrr@10": 0.2787
+    },
+    "pidgin": {
+      "n": 14,
+      "hit@5": 0.5,
+      "all@5": 0.4286,
+      "recall@5": 0.4643,
+      "mrr@10": 0.294
+    },
+    "multi_section": {
+      "n": 14,
+      "hit@5": 0.7857,
+      "all@5": 0.5,
+      "recall@5": 0.6429,
+      "mrr@10": 0.6577
+    }
+  }
+}
